@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-04
+
+- Breaking: the upstream spec dropped the `canopylabs/orpheus-3b-0.1-ft` text-to-speech model, so `AudioSpeechRequestModel0Canopylabsorpheus3b01Ft` was removed.
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained the new `Responses` methods, so custom implementations or mocks must add them.
+- Added the Responses operation: `Client.Responses`, `Client.ResponsesWithBody`, `ClientWithResponses.ResponsesWithResponse` and `ClientWithResponses.ResponsesWithBodyWithResponse`, plus `NewResponsesRequest`, `NewResponsesRequestWithBody`, `ParseResponsesResponse` and the `ResponsesCreateRequest` type with its tool, tool call and input types.
+- Added the `IpAllowlist` field to `DECreateEndpointRequest`, `DEEndpoint` and `DEEndpointUpdate`, with the new `DEIPAllowlist` type.
+- Added the `Channels` field to `DEModelConfig` and the `Channel` query parameter to `ConfigServiceListProjectConfigsParams`.
+- Added `JSON503` to `GetBillingUsageResponse`, and `JSON402`, `JSON403` and `JSON503` to `PostV1FilesUploadResponse`.
+- Updated generated doc comments across `client.gen.go`.
+
 ## v0.8.0, 2026-11-24
 
 - Breaking: the upstream spec renamed the evaluation operations and marked them deprecated. Removed `Client.CreateEvaluationJob`, `Client.CreateEvaluationJobWithBody`, `Client.GetAllEvaluationJobs`, `Client.GetEvaluationJobDetails`, `Client.GetEvaluationJobStatusAndResults` and `Client.GetModelList`, with the matching `ClientWithResponses` methods, `New...Request` builders, `Parse...Response` functions, response types, `GetAllEvaluationJobsParams`, `GetModelListParams` and `CreateEvaluationJobJSONRequestBody`.

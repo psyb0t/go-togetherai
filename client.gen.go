@@ -99,16 +99,13 @@ func (e AudioSpeechRequestBitRate) Valid() bool {
 
 // Defines values for AudioSpeechRequestModel0.
 const (
-	AudioSpeechRequestModel0Canopylabsorpheus3b01Ft AudioSpeechRequestModel0 = "canopylabs/orpheus-3b-0.1-ft"
-	AudioSpeechRequestModel0Cartesiasonic           AudioSpeechRequestModel0 = "cartesia/sonic"
-	AudioSpeechRequestModel0HexgradKokoro82M        AudioSpeechRequestModel0 = "hexgrad/Kokoro-82M"
+	AudioSpeechRequestModel0Cartesiasonic    AudioSpeechRequestModel0 = "cartesia/sonic"
+	AudioSpeechRequestModel0HexgradKokoro82M AudioSpeechRequestModel0 = "hexgrad/Kokoro-82M"
 )
 
 // Valid indicates whether the value is a known member of the AudioSpeechRequestModel0 enum.
 func (e AudioSpeechRequestModel0) Valid() bool {
 	switch e {
-	case AudioSpeechRequestModel0Canopylabsorpheus3b01Ft:
-		return true
 	case AudioSpeechRequestModel0Cartesiasonic:
 		return true
 	case AudioSpeechRequestModel0HexgradKokoro82M:
@@ -1357,6 +1354,24 @@ func (e DEModelVisibility) Valid() bool {
 	case DEModelVisibilityVISIBILITYINTERNAL:
 		return true
 	case DEModelVisibilityVISIBILITYPRIVATE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DEModelConfigChannels.
+const (
+	DEModelConfigChannelsCONFIGCHANNELRC     DEModelConfigChannels = "CONFIG_CHANNEL_RC"
+	DEModelConfigChannelsCONFIGCHANNELSTABLE DEModelConfigChannels = "CONFIG_CHANNEL_STABLE"
+)
+
+// Valid indicates whether the value is a known member of the DEModelConfigChannels enum.
+func (e DEModelConfigChannels) Valid() bool {
+	switch e {
+	case DEModelConfigChannelsCONFIGCHANNELRC:
+		return true
+	case DEModelConfigChannelsCONFIGCHANNELSTABLE:
 		return true
 	default:
 		return false
@@ -3826,6 +3841,834 @@ func (e ResponseFormatTextType) Valid() bool {
 	}
 }
 
+// Defines values for ResponsesCreateRequestInclude.
+const (
+	ResponsesCreateRequestIncludeReasoningEncryptedContent ResponsesCreateRequestInclude = "reasoning.encrypted_content"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCreateRequestInclude enum.
+func (e ResponsesCreateRequestInclude) Valid() bool {
+	switch e {
+	case ResponsesCreateRequestIncludeReasoningEncryptedContent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCreateRequestTruncation.
+const (
+	ResponsesCreateRequestTruncationAuto     ResponsesCreateRequestTruncation = "auto"
+	ResponsesCreateRequestTruncationDisabled ResponsesCreateRequestTruncation = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCreateRequestTruncation enum.
+func (e ResponsesCreateRequestTruncation) Valid() bool {
+	switch e {
+	case ResponsesCreateRequestTruncationAuto:
+		return true
+	case ResponsesCreateRequestTruncationDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolFormat0Type.
+const (
+	ResponsesCustomToolFormat0TypeText ResponsesCustomToolFormat0Type = "text"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolFormat0Type enum.
+func (e ResponsesCustomToolFormat0Type) Valid() bool {
+	switch e {
+	case ResponsesCustomToolFormat0TypeText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolFormat1Syntax.
+const (
+	ResponsesCustomToolFormat1SyntaxLark  ResponsesCustomToolFormat1Syntax = "lark"
+	ResponsesCustomToolFormat1SyntaxRegex ResponsesCustomToolFormat1Syntax = "regex"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolFormat1Syntax enum.
+func (e ResponsesCustomToolFormat1Syntax) Valid() bool {
+	switch e {
+	case ResponsesCustomToolFormat1SyntaxLark:
+		return true
+	case ResponsesCustomToolFormat1SyntaxRegex:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolFormat1Type.
+const (
+	ResponsesCustomToolFormat1TypeGrammar ResponsesCustomToolFormat1Type = "grammar"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolFormat1Type enum.
+func (e ResponsesCustomToolFormat1Type) Valid() bool {
+	switch e {
+	case ResponsesCustomToolFormat1TypeGrammar:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolType.
+const (
+	ResponsesCustomToolTypeCustom ResponsesCustomToolType = "custom"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolType enum.
+func (e ResponsesCustomToolType) Valid() bool {
+	switch e {
+	case ResponsesCustomToolTypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolCallStatus.
+const (
+	ResponsesCustomToolCallStatusCompleted  ResponsesCustomToolCallStatus = "completed"
+	ResponsesCustomToolCallStatusInProgress ResponsesCustomToolCallStatus = "in_progress"
+	ResponsesCustomToolCallStatusIncomplete ResponsesCustomToolCallStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolCallStatus enum.
+func (e ResponsesCustomToolCallStatus) Valid() bool {
+	switch e {
+	case ResponsesCustomToolCallStatusCompleted:
+		return true
+	case ResponsesCustomToolCallStatusInProgress:
+		return true
+	case ResponsesCustomToolCallStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolCallType.
+const (
+	ResponsesCustomToolCallTypeCustomToolCall ResponsesCustomToolCallType = "custom_tool_call"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolCallType enum.
+func (e ResponsesCustomToolCallType) Valid() bool {
+	switch e {
+	case ResponsesCustomToolCallTypeCustomToolCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesCustomToolCallOutputType.
+const (
+	ResponsesCustomToolCallOutputTypeCustomToolCallOutput ResponsesCustomToolCallOutputType = "custom_tool_call_output"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesCustomToolCallOutputType enum.
+func (e ResponsesCustomToolCallOutputType) Valid() bool {
+	switch e {
+	case ResponsesCustomToolCallOutputTypeCustomToolCallOutput:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesFunctionCallStatus.
+const (
+	ResponsesFunctionCallStatusCompleted  ResponsesFunctionCallStatus = "completed"
+	ResponsesFunctionCallStatusInProgress ResponsesFunctionCallStatus = "in_progress"
+	ResponsesFunctionCallStatusIncomplete ResponsesFunctionCallStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesFunctionCallStatus enum.
+func (e ResponsesFunctionCallStatus) Valid() bool {
+	switch e {
+	case ResponsesFunctionCallStatusCompleted:
+		return true
+	case ResponsesFunctionCallStatusInProgress:
+		return true
+	case ResponsesFunctionCallStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesFunctionCallType.
+const (
+	ResponsesFunctionCallTypeFunctionCall ResponsesFunctionCallType = "function_call"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesFunctionCallType enum.
+func (e ResponsesFunctionCallType) Valid() bool {
+	switch e {
+	case ResponsesFunctionCallTypeFunctionCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesFunctionCallOutputType.
+const (
+	ResponsesFunctionCallOutputTypeFunctionCallOutput ResponsesFunctionCallOutputType = "function_call_output"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesFunctionCallOutputType enum.
+func (e ResponsesFunctionCallOutputType) Valid() bool {
+	switch e {
+	case ResponsesFunctionCallOutputTypeFunctionCallOutput:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesFunctionToolType.
+const (
+	ResponsesFunctionToolTypeFunction ResponsesFunctionToolType = "function"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesFunctionToolType enum.
+func (e ResponsesFunctionToolType) Valid() bool {
+	switch e {
+	case ResponsesFunctionToolTypeFunction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesInputContentPart0Type.
+const (
+	ResponsesInputContentPart0TypeInputText  ResponsesInputContentPart0Type = "input_text"
+	ResponsesInputContentPart0TypeOutputText ResponsesInputContentPart0Type = "output_text"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesInputContentPart0Type enum.
+func (e ResponsesInputContentPart0Type) Valid() bool {
+	switch e {
+	case ResponsesInputContentPart0TypeInputText:
+		return true
+	case ResponsesInputContentPart0TypeOutputText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesInputContentPart1Detail.
+const (
+	ResponsesInputContentPart1DetailAuto ResponsesInputContentPart1Detail = "auto"
+	ResponsesInputContentPart1DetailHigh ResponsesInputContentPart1Detail = "high"
+	ResponsesInputContentPart1DetailLow  ResponsesInputContentPart1Detail = "low"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesInputContentPart1Detail enum.
+func (e ResponsesInputContentPart1Detail) Valid() bool {
+	switch e {
+	case ResponsesInputContentPart1DetailAuto:
+		return true
+	case ResponsesInputContentPart1DetailHigh:
+		return true
+	case ResponsesInputContentPart1DetailLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesInputContentPart1Type.
+const (
+	ResponsesInputContentPart1TypeInputImage ResponsesInputContentPart1Type = "input_image"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesInputContentPart1Type enum.
+func (e ResponsesInputContentPart1Type) Valid() bool {
+	switch e {
+	case ResponsesInputContentPart1TypeInputImage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesInputMessageRole.
+const (
+	ResponsesInputMessageRoleAssistant ResponsesInputMessageRole = "assistant"
+	ResponsesInputMessageRoleDeveloper ResponsesInputMessageRole = "developer"
+	ResponsesInputMessageRoleSystem    ResponsesInputMessageRole = "system"
+	ResponsesInputMessageRoleUser      ResponsesInputMessageRole = "user"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesInputMessageRole enum.
+func (e ResponsesInputMessageRole) Valid() bool {
+	switch e {
+	case ResponsesInputMessageRoleAssistant:
+		return true
+	case ResponsesInputMessageRoleDeveloper:
+		return true
+	case ResponsesInputMessageRoleSystem:
+		return true
+	case ResponsesInputMessageRoleUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesInputMessageType.
+const (
+	ResponsesInputMessageTypeMessage ResponsesInputMessageType = "message"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesInputMessageType enum.
+func (e ResponsesInputMessageType) Valid() bool {
+	switch e {
+	case ResponsesInputMessageTypeMessage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesNamespaceToolType.
+const (
+	ResponsesNamespaceToolTypeNamespace ResponsesNamespaceToolType = "namespace"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesNamespaceToolType enum.
+func (e ResponsesNamespaceToolType) Valid() bool {
+	switch e {
+	case ResponsesNamespaceToolTypeNamespace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesObjectObject.
+const (
+	ResponsesObjectObjectResponse ResponsesObjectObject = "response"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesObjectObject enum.
+func (e ResponsesObjectObject) Valid() bool {
+	switch e {
+	case ResponsesObjectObjectResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesObjectStatus.
+const (
+	ResponsesObjectStatusCancelled  ResponsesObjectStatus = "cancelled"
+	ResponsesObjectStatusCompleted  ResponsesObjectStatus = "completed"
+	ResponsesObjectStatusFailed     ResponsesObjectStatus = "failed"
+	ResponsesObjectStatusInProgress ResponsesObjectStatus = "in_progress"
+	ResponsesObjectStatusIncomplete ResponsesObjectStatus = "incomplete"
+	ResponsesObjectStatusQueued     ResponsesObjectStatus = "queued"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesObjectStatus enum.
+func (e ResponsesObjectStatus) Valid() bool {
+	switch e {
+	case ResponsesObjectStatusCancelled:
+		return true
+	case ResponsesObjectStatusCompleted:
+		return true
+	case ResponsesObjectStatusFailed:
+		return true
+	case ResponsesObjectStatusInProgress:
+		return true
+	case ResponsesObjectStatusIncomplete:
+		return true
+	case ResponsesObjectStatusQueued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesOutputMessageRole.
+const (
+	ResponsesOutputMessageRoleAssistant ResponsesOutputMessageRole = "assistant"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesOutputMessageRole enum.
+func (e ResponsesOutputMessageRole) Valid() bool {
+	switch e {
+	case ResponsesOutputMessageRoleAssistant:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesOutputMessageStatus.
+const (
+	ResponsesOutputMessageStatusCompleted  ResponsesOutputMessageStatus = "completed"
+	ResponsesOutputMessageStatusInProgress ResponsesOutputMessageStatus = "in_progress"
+	ResponsesOutputMessageStatusIncomplete ResponsesOutputMessageStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesOutputMessageStatus enum.
+func (e ResponsesOutputMessageStatus) Valid() bool {
+	switch e {
+	case ResponsesOutputMessageStatusCompleted:
+		return true
+	case ResponsesOutputMessageStatusInProgress:
+		return true
+	case ResponsesOutputMessageStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesOutputMessageType.
+const (
+	ResponsesOutputMessageTypeMessage ResponsesOutputMessageType = "message"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesOutputMessageType enum.
+func (e ResponsesOutputMessageType) Valid() bool {
+	switch e {
+	case ResponsesOutputMessageTypeMessage:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesOutputTextType.
+const (
+	ResponsesOutputTextTypeOutputText ResponsesOutputTextType = "output_text"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesOutputTextType enum.
+func (e ResponsesOutputTextType) Valid() bool {
+	switch e {
+	case ResponsesOutputTextTypeOutputText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesReasoningConfigEffort.
+const (
+	ResponsesReasoningConfigEffortHigh    ResponsesReasoningConfigEffort = "high"
+	ResponsesReasoningConfigEffortLow     ResponsesReasoningConfigEffort = "low"
+	ResponsesReasoningConfigEffortMax     ResponsesReasoningConfigEffort = "max"
+	ResponsesReasoningConfigEffortMedium  ResponsesReasoningConfigEffort = "medium"
+	ResponsesReasoningConfigEffortMinimal ResponsesReasoningConfigEffort = "minimal"
+	ResponsesReasoningConfigEffortNone    ResponsesReasoningConfigEffort = "none"
+	ResponsesReasoningConfigEffortXhigh   ResponsesReasoningConfigEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesReasoningConfigEffort enum.
+func (e ResponsesReasoningConfigEffort) Valid() bool {
+	switch e {
+	case ResponsesReasoningConfigEffortHigh:
+		return true
+	case ResponsesReasoningConfigEffortLow:
+		return true
+	case ResponsesReasoningConfigEffortMax:
+		return true
+	case ResponsesReasoningConfigEffortMedium:
+		return true
+	case ResponsesReasoningConfigEffortMinimal:
+		return true
+	case ResponsesReasoningConfigEffortNone:
+		return true
+	case ResponsesReasoningConfigEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesReasoningConfigSummary.
+const (
+	ResponsesReasoningConfigSummaryAuto     ResponsesReasoningConfigSummary = "auto"
+	ResponsesReasoningConfigSummaryConcise  ResponsesReasoningConfigSummary = "concise"
+	ResponsesReasoningConfigSummaryDetailed ResponsesReasoningConfigSummary = "detailed"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesReasoningConfigSummary enum.
+func (e ResponsesReasoningConfigSummary) Valid() bool {
+	switch e {
+	case ResponsesReasoningConfigSummaryAuto:
+		return true
+	case ResponsesReasoningConfigSummaryConcise:
+		return true
+	case ResponsesReasoningConfigSummaryDetailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesReasoningItemContentType.
+const (
+	ResponsesReasoningItemContentTypeReasoningText ResponsesReasoningItemContentType = "reasoning_text"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesReasoningItemContentType enum.
+func (e ResponsesReasoningItemContentType) Valid() bool {
+	switch e {
+	case ResponsesReasoningItemContentTypeReasoningText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesReasoningItemStatus.
+const (
+	ResponsesReasoningItemStatusCompleted  ResponsesReasoningItemStatus = "completed"
+	ResponsesReasoningItemStatusInProgress ResponsesReasoningItemStatus = "in_progress"
+	ResponsesReasoningItemStatusIncomplete ResponsesReasoningItemStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesReasoningItemStatus enum.
+func (e ResponsesReasoningItemStatus) Valid() bool {
+	switch e {
+	case ResponsesReasoningItemStatusCompleted:
+		return true
+	case ResponsesReasoningItemStatusInProgress:
+		return true
+	case ResponsesReasoningItemStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesReasoningItemType.
+const (
+	ResponsesReasoningItemTypeReasoning ResponsesReasoningItemType = "reasoning"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesReasoningItemType enum.
+func (e ResponsesReasoningItemType) Valid() bool {
+	switch e {
+	case ResponsesReasoningItemTypeReasoning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesStreamEventType.
+const (
+	ResponsesStreamEventTypeError                              ResponsesStreamEventType = "error"
+	ResponsesStreamEventTypeResponseCompleted                  ResponsesStreamEventType = "response.completed"
+	ResponsesStreamEventTypeResponseContentPartAdded           ResponsesStreamEventType = "response.content_part.added"
+	ResponsesStreamEventTypeResponseContentPartDone            ResponsesStreamEventType = "response.content_part.done"
+	ResponsesStreamEventTypeResponseCreated                    ResponsesStreamEventType = "response.created"
+	ResponsesStreamEventTypeResponseFailed                     ResponsesStreamEventType = "response.failed"
+	ResponsesStreamEventTypeResponseFunctionCallArgumentsDelta ResponsesStreamEventType = "response.function_call_arguments.delta"
+	ResponsesStreamEventTypeResponseFunctionCallArgumentsDone  ResponsesStreamEventType = "response.function_call_arguments.done"
+	ResponsesStreamEventTypeResponseInProgress                 ResponsesStreamEventType = "response.in_progress"
+	ResponsesStreamEventTypeResponseIncomplete                 ResponsesStreamEventType = "response.incomplete"
+	ResponsesStreamEventTypeResponseOutputItemAdded            ResponsesStreamEventType = "response.output_item.added"
+	ResponsesStreamEventTypeResponseOutputItemDone             ResponsesStreamEventType = "response.output_item.done"
+	ResponsesStreamEventTypeResponseOutputTextDelta            ResponsesStreamEventType = "response.output_text.delta"
+	ResponsesStreamEventTypeResponseOutputTextDone             ResponsesStreamEventType = "response.output_text.done"
+	ResponsesStreamEventTypeResponseReasoningTextDelta         ResponsesStreamEventType = "response.reasoning_text.delta"
+	ResponsesStreamEventTypeResponseReasoningTextDone          ResponsesStreamEventType = "response.reasoning_text.done"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesStreamEventType enum.
+func (e ResponsesStreamEventType) Valid() bool {
+	switch e {
+	case ResponsesStreamEventTypeError:
+		return true
+	case ResponsesStreamEventTypeResponseCompleted:
+		return true
+	case ResponsesStreamEventTypeResponseContentPartAdded:
+		return true
+	case ResponsesStreamEventTypeResponseContentPartDone:
+		return true
+	case ResponsesStreamEventTypeResponseCreated:
+		return true
+	case ResponsesStreamEventTypeResponseFailed:
+		return true
+	case ResponsesStreamEventTypeResponseFunctionCallArgumentsDelta:
+		return true
+	case ResponsesStreamEventTypeResponseFunctionCallArgumentsDone:
+		return true
+	case ResponsesStreamEventTypeResponseInProgress:
+		return true
+	case ResponsesStreamEventTypeResponseIncomplete:
+		return true
+	case ResponsesStreamEventTypeResponseOutputItemAdded:
+		return true
+	case ResponsesStreamEventTypeResponseOutputItemDone:
+		return true
+	case ResponsesStreamEventTypeResponseOutputTextDelta:
+		return true
+	case ResponsesStreamEventTypeResponseOutputTextDone:
+		return true
+	case ResponsesStreamEventTypeResponseReasoningTextDelta:
+		return true
+	case ResponsesStreamEventTypeResponseReasoningTextDone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesTextConfigFormat0Type.
+const (
+	ResponsesTextConfigFormat0TypeText ResponsesTextConfigFormat0Type = "text"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesTextConfigFormat0Type enum.
+func (e ResponsesTextConfigFormat0Type) Valid() bool {
+	switch e {
+	case ResponsesTextConfigFormat0TypeText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesTextConfigFormat1Type.
+const (
+	ResponsesTextConfigFormat1TypeJsonObject ResponsesTextConfigFormat1Type = "json_object"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesTextConfigFormat1Type enum.
+func (e ResponsesTextConfigFormat1Type) Valid() bool {
+	switch e {
+	case ResponsesTextConfigFormat1TypeJsonObject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesTextConfigFormat2Type.
+const (
+	ResponsesTextConfigFormat2TypeJsonSchema ResponsesTextConfigFormat2Type = "json_schema"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesTextConfigFormat2Type enum.
+func (e ResponsesTextConfigFormat2Type) Valid() bool {
+	switch e {
+	case ResponsesTextConfigFormat2TypeJsonSchema:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesTextConfigVerbosity.
+const (
+	ResponsesTextConfigVerbosityHigh   ResponsesTextConfigVerbosity = "high"
+	ResponsesTextConfigVerbosityLow    ResponsesTextConfigVerbosity = "low"
+	ResponsesTextConfigVerbosityMedium ResponsesTextConfigVerbosity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesTextConfigVerbosity enum.
+func (e ResponsesTextConfigVerbosity) Valid() bool {
+	switch e {
+	case ResponsesTextConfigVerbosityHigh:
+		return true
+	case ResponsesTextConfigVerbosityLow:
+		return true
+	case ResponsesTextConfigVerbosityMedium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolChoice0.
+const (
+	ResponsesToolChoice0Auto     ResponsesToolChoice0 = "auto"
+	ResponsesToolChoice0None     ResponsesToolChoice0 = "none"
+	ResponsesToolChoice0Required ResponsesToolChoice0 = "required"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolChoice0 enum.
+func (e ResponsesToolChoice0) Valid() bool {
+	switch e {
+	case ResponsesToolChoice0Auto:
+		return true
+	case ResponsesToolChoice0None:
+		return true
+	case ResponsesToolChoice0Required:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolChoice1Type.
+const (
+	ResponsesToolChoice1TypeFunction ResponsesToolChoice1Type = "function"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolChoice1Type enum.
+func (e ResponsesToolChoice1Type) Valid() bool {
+	switch e {
+	case ResponsesToolChoice1TypeFunction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchCallExecution.
+const (
+	ResponsesToolSearchCallExecutionClient ResponsesToolSearchCallExecution = "client"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchCallExecution enum.
+func (e ResponsesToolSearchCallExecution) Valid() bool {
+	switch e {
+	case ResponsesToolSearchCallExecutionClient:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchCallStatus.
+const (
+	ResponsesToolSearchCallStatusCompleted  ResponsesToolSearchCallStatus = "completed"
+	ResponsesToolSearchCallStatusInProgress ResponsesToolSearchCallStatus = "in_progress"
+	ResponsesToolSearchCallStatusIncomplete ResponsesToolSearchCallStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchCallStatus enum.
+func (e ResponsesToolSearchCallStatus) Valid() bool {
+	switch e {
+	case ResponsesToolSearchCallStatusCompleted:
+		return true
+	case ResponsesToolSearchCallStatusInProgress:
+		return true
+	case ResponsesToolSearchCallStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchCallType.
+const (
+	ResponsesToolSearchCallTypeToolSearchCall ResponsesToolSearchCallType = "tool_search_call"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchCallType enum.
+func (e ResponsesToolSearchCallType) Valid() bool {
+	switch e {
+	case ResponsesToolSearchCallTypeToolSearchCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchOutputExecution.
+const (
+	ResponsesToolSearchOutputExecutionClient ResponsesToolSearchOutputExecution = "client"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchOutputExecution enum.
+func (e ResponsesToolSearchOutputExecution) Valid() bool {
+	switch e {
+	case ResponsesToolSearchOutputExecutionClient:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchOutputStatus.
+const (
+	ResponsesToolSearchOutputStatusCompleted  ResponsesToolSearchOutputStatus = "completed"
+	ResponsesToolSearchOutputStatusIncomplete ResponsesToolSearchOutputStatus = "incomplete"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchOutputStatus enum.
+func (e ResponsesToolSearchOutputStatus) Valid() bool {
+	switch e {
+	case ResponsesToolSearchOutputStatusCompleted:
+		return true
+	case ResponsesToolSearchOutputStatusIncomplete:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchOutputType.
+const (
+	ResponsesToolSearchOutputTypeToolSearchOutput ResponsesToolSearchOutputType = "tool_search_output"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchOutputType enum.
+func (e ResponsesToolSearchOutputType) Valid() bool {
+	switch e {
+	case ResponsesToolSearchOutputTypeToolSearchOutput:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchToolExecution.
+const (
+	ResponsesToolSearchToolExecutionClient ResponsesToolSearchToolExecution = "client"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchToolExecution enum.
+func (e ResponsesToolSearchToolExecution) Valid() bool {
+	switch e {
+	case ResponsesToolSearchToolExecutionClient:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResponsesToolSearchToolType.
+const (
+	ResponsesToolSearchToolTypeToolSearch ResponsesToolSearchToolType = "tool_search"
+)
+
+// Valid indicates whether the value is a known member of the ResponsesToolSearchToolType enum.
+func (e ResponsesToolSearchToolType) Valid() bool {
+	switch e {
+	case ResponsesToolSearchToolTypeToolSearch:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RevisionDetailResponseCapacityType.
 const (
 	RevisionDetailResponseCapacityTypePreemptible RevisionDetailResponseCapacityType = "preemptible"
@@ -4669,6 +5512,21 @@ func (e ListTrainingSessionsParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for ConfigServiceListProjectConfigsParamsChannel.
+const (
+	ConfigServiceListProjectConfigsParamsChannelCONFIGCHANNELSTABLE ConfigServiceListProjectConfigsParamsChannel = "CONFIG_CHANNEL_STABLE"
+)
+
+// Valid indicates whether the value is a known member of the ConfigServiceListProjectConfigsParamsChannel enum.
+func (e ConfigServiceListProjectConfigsParamsChannel) Valid() bool {
+	switch e {
+	case ConfigServiceListProjectConfigsParamsChannelCONFIGCHANNELSTABLE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RolloutServiceListRolloutsParamsFilter.
 const (
 	RolloutServiceListRolloutsParamsFilterROLLOUTFILTERACTIVE   RolloutServiceListRolloutsParamsFilter = "ROLLOUT_FILTER_ACTIVE"
@@ -4953,22 +5811,22 @@ type AudioSpeechRequest struct {
 	// Language Language or locale of input text. Accepts ISO 639-1 language codes (e.g., `en`, `fr`, `es`, `zh`) as well as locale codes for region-specific variants. Locale codes must be lowercase (e.g., `zh-hk` for Cantonese).
 	Language *string `json:"language,omitempty"`
 
-	// Model The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M - canopylabs/orpheus-3b-0.1-ft
+	// Model The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M
 	Model AudioSpeechRequest_Model `json:"model"`
 
-	// ResponseEncoding Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Orpheus, Kokoro, and Minimax models always return pcm_s16le regardless of this setting.
+	// ResponseEncoding Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Kokoro and Minimax models always return pcm_s16le regardless of this setting.
 	ResponseEncoding *AudioSpeechRequestResponseEncoding `json:"response_encoding,omitempty"`
 
 	// ResponseFormat The format of audio output. Supported formats are mp3, wav, raw if streaming is false. If streaming is true, the only supported format is raw.
 	ResponseFormat *AudioSpeechRequestResponseFormat `json:"response_format,omitempty"`
 
-	// SampleRate Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Orpheus and Kokoro models always output at 24000 Hz regardless of this setting.
+	// SampleRate Sampling rate in Hz for the output audio. Cartesia and Minimax models respect this parameter. Kokoro models always output at 24000 Hz regardless of this setting.
 	SampleRate *int `json:"sample_rate,omitempty"`
 
 	// Stream If true, output is streamed for several characters at a time instead of waiting for the full response. The stream terminates with `data: [DONE]`. If false, return the encoded audio as octet stream
 	Stream *bool `json:"stream,omitempty"`
 
-	// Voice The voice to use for generating the audio. The voices supported are different for each model. For eg - for canopylabs/orpheus-3b-0.1-ft, one of the voices supported is tara, for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick". <br> <br> You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices). <br> <br> `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
+	// Voice The voice to use for generating the audio. The voices supported are different for each model. For eg - for hexgrad/Kokoro-82M, one of the voices supported is af_alloy and for cartesia/sonic, one of the voices supported is "friendly sidekick". <br> <br> You can view the voices supported for each model using the /v1/voices endpoint sending the model name as the query parameter. [View all supported voices here](https://docs.together.ai/docs/text-to-speech#supported-voices). <br> <br> `hexgrad/Kokoro-82M` additionally supports voice mixing, where two or more voices are combined into a single blended voice by joining their names with `+` (e.g. `af_bella+af_heart`). Optional per-voice weights can be provided in parentheses (e.g. `af_bella(2)+af_heart(1)`). Other models require a single voice name.
 	Voice string `json:"voice"`
 }
 
@@ -4981,12 +5839,12 @@ type AudioSpeechRequestModel0 string
 // AudioSpeechRequestModel1 defines model for AudioSpeechRequest.Model.1.
 type AudioSpeechRequestModel1 = string
 
-// AudioSpeechRequest_Model The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M - canopylabs/orpheus-3b-0.1-ft
+// AudioSpeechRequest_Model The name of the model to query.<br> <br> [See all of Together AI's chat models](https://docs.together.ai/docs/serverless-models#audio-models) The current supported tts models are: - cartesia/sonic - hexgrad/Kokoro-82M
 type AudioSpeechRequest_Model struct {
 	union json.RawMessage
 }
 
-// AudioSpeechRequestResponseEncoding Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Orpheus, Kokoro, and Minimax models always return pcm_s16le regardless of this setting.
+// AudioSpeechRequestResponseEncoding Audio encoding of response. Only applicable when response_format is raw or pcm. Cartesia models respect this parameter and support all values. Kokoro and Minimax models always return pcm_s16le regardless of this setting.
 type AudioSpeechRequestResponseEncoding string
 
 // AudioSpeechRequestResponseFormat The format of audio output. Supported formats are mp3, wav, raw if streaming is false. If streaming is true, the only supported format is raw.
@@ -6476,6 +7334,8 @@ type DECreateDeploymentRequest struct {
 
 // DECreateEndpointRequest Request parameters for creating an endpoint.
 type DECreateEndpointRequest struct {
+	IpAllowlist *DEIPAllowlist `json:"ipAllowlist,omitempty"`
+
 	// Name Inference-addressable endpoint name to create.
 	Name string `json:"name"`
 
@@ -6858,7 +7718,8 @@ type DEEndpoint struct {
 	Etag string `json:"etag"`
 
 	// Id Unique endpoint identifier.
-	Id *string `json:"id,omitempty"`
+	Id          *string        `json:"id,omitempty"`
+	IpAllowlist *DEIPAllowlist `json:"ipAllowlist,omitempty"`
 
 	// Name Project-qualified endpoint name in the form `<project_slug>/<endpoint_name>`.
 	// Pass this value as `model` in inference requests. Create and update requests
@@ -6996,7 +7857,8 @@ type DEEndpointMetrics struct {
 // DEEndpointUpdate Mutable endpoint fields for update requests.
 type DEEndpointUpdate struct {
 	// Etag Current endpoint version. The update is rejected if this value no longer matches.
-	Etag *string `json:"etag,omitempty"`
+	Etag        *string        `json:"etag,omitempty"`
+	IpAllowlist *DEIPAllowlist `json:"ipAllowlist,omitempty"`
 
 	// Name Updated endpoint string.
 	Name *string `json:"name,omitempty"`
@@ -7031,6 +7893,12 @@ type DEHeadroom struct {
 
 // DEHeadroomRelation Whether the value is exact or a lower bound.
 type DEHeadroomRelation string
+
+// DEIPAllowlist Addresses allowed to call an endpoint for inference. While an endpoint has a list, inference requests from an address not on it are refused with HTTP 403.
+type DEIPAllowlist struct {
+	// Cidrs At most 200 IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.7` or `203.0.113.0/24`. Responses return each entry as a CIDR range in canonical form (`203.0.113.7/32`).
+	Cidrs []string `json:"cidrs"`
+}
 
 // DEInferenceInstanceType GPU hardware configuration on which one inference replica can run.
 type DEInferenceInstanceType struct {
@@ -7501,6 +8369,9 @@ type DEModelConfig struct {
 	// Certifications Model, hardware, and runtime combinations certified for this config revision.
 	Certifications []DECertification `json:"certifications"`
 
+	// Channels Release channels the revision belongs to, regardless of which channel was listed. `CONFIG_CHANNEL_RC` marks the newest certified revision of its config.
+	Channels *[]DEModelConfigChannels `json:"channels,omitempty"`
+
 	// DraftModel Resource name of the draft model, using `projects/{draftProject}/models/{modelId}`; empty when speculative decoding is not enabled.
 	DraftModel *string `json:"draftModel,omitempty"`
 
@@ -7519,6 +8390,9 @@ type DEModelConfig struct {
 	// Selectors Hardware and runtime selectors used to place and configure replicas.
 	Selectors []DESelector `json:"selectors"`
 }
+
+// DEModelConfigChannels defines model for DEModelConfig.Channels.
+type DEModelConfigChannels string
 
 // DEModelDTypeCount Number of model parameters stored in one numerical data type.
 type DEModelDTypeCount struct {
@@ -12457,6 +13331,662 @@ type ResponseFormatText struct {
 // ResponseFormatTextType The type of response format being defined. Always `text`.
 type ResponseFormatTextType string
 
+// ResponsesCreateRequest defines model for ResponsesCreateRequest.
+type ResponsesCreateRequest struct {
+	// FrequencyPenalty Penalty applied to tokens based on their existing frequency in the generated text.
+	FrequencyPenalty *float32 `json:"frequency_penalty,omitempty"`
+
+	// Include Additional fields to include in the response output. Passing `reasoning.encrypted_content` returns a base64-encoded copy of the reasoning text on `reasoning` items for stateless multi-turn replay (not encrypted).
+	Include *[]ResponsesCreateRequestInclude `json:"include,omitempty"`
+
+	// Input A prompt string or an array of input items representing the full conversation history. Because requests are stateless, include prior user messages, model `output` items, and any tool outputs on each follow-up request.
+	Input ResponsesCreateRequest_Input `json:"input"`
+
+	// Instructions System-level instructions inserted before the conversation `input`.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxOutputTokens Upper bound on the number of generated tokens, including reasoning tokens.
+	MaxOutputTokens *int `json:"max_output_tokens,omitempty"`
+
+	// Metadata Up to 16 string key-value pairs echoed back on the response object.
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
+	// Model Model ID to run inference against (for example `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`, `zai-org/GLM-5.2`, or `deepseek-ai/DeepSeek-V4.1-Flash-1017`), or a dedicated endpoint name when calling `https://api-inference.together.ai/v1/responses`.
+	Model string `json:"model"`
+
+	// ParallelToolCalls Whether the model may emit multiple tool calls in a single response turn.
+	ParallelToolCalls *bool `json:"parallel_tool_calls,omitempty"`
+
+	// PresencePenalty Penalty applied to tokens that have already appeared in the generated text.
+	PresencePenalty *float32 `json:"presence_penalty,omitempty"`
+
+	// PromptCacheKey Stable routing key (such as a conversation or session ID) used to route related requests together and improve automatic prefix cache hit rates.
+	PromptCacheKey *string `json:"prompt_cache_key,omitempty"`
+
+	// Reasoning Reasoning configuration for reasoning-capable models. Exact effort behavior depends on the selected model's chat template.
+	Reasoning *ResponsesReasoningConfig `json:"reasoning,omitempty"`
+
+	// Store Accepted for OpenAI SDK compatibility. Together serves Responses statelessly and does not persist responses even when `store` is `true`.
+	Store *bool `json:"store,omitempty"`
+
+	// Stream When `true`, streams Server-Sent Events (`text/event-stream`) as output items are generated instead of returning a single JSON response.
+	Stream *bool `json:"stream,omitempty"`
+
+	// Temperature Sampling temperature between 0 and 2. Higher values increase randomness.
+	Temperature *float32 `json:"temperature,omitempty"`
+
+	// Text Controls the format and verbosity of generated text output.
+	Text *ResponsesTextConfig `json:"text,omitempty"`
+
+	// ToolChoice Controls whether and which tool the model calls (`auto`, `required`, `none`, or a specific named function).
+	ToolChoice *ResponsesToolChoice `json:"tool_choice,omitempty"`
+
+	// Tools Client-executed tools the model may call. Hosted server-side tools (such as `file_search`, `code_interpreter`, `image_generation`, `computer_use_preview`, and remote `mcp` URLs) are not supported.
+	Tools *[]ResponsesTool `json:"tools,omitempty"`
+
+	// TopLogprobs Number of most likely tokens to return log probabilities for at each position.
+	TopLogprobs *int `json:"top_logprobs,omitempty"`
+
+	// TopP Nucleus sampling threshold between 0 and 1.
+	TopP *float32 `json:"top_p,omitempty"`
+
+	// Truncation Context truncation strategy when input approaches the model context window.
+	Truncation *ResponsesCreateRequestTruncation `json:"truncation,omitempty"`
+}
+
+// ResponsesCreateRequestInclude defines model for ResponsesCreateRequest.Include.
+type ResponsesCreateRequestInclude string
+
+// ResponsesCreateRequestInput0 defines model for ResponsesCreateRequest.Input.0.
+type ResponsesCreateRequestInput0 = string
+
+// ResponsesCreateRequestInput1 defines model for ResponsesCreateRequest.Input.1.
+type ResponsesCreateRequestInput1 = []ResponsesInputItem
+
+// ResponsesCreateRequest_Input A prompt string or an array of input items representing the full conversation history. Because requests are stateless, include prior user messages, model `output` items, and any tool outputs on each follow-up request.
+type ResponsesCreateRequest_Input struct {
+	union json.RawMessage
+}
+
+// ResponsesCreateRequestTruncation Context truncation strategy when input approaches the model context window.
+type ResponsesCreateRequestTruncation string
+
+// ResponsesCustomTool defines model for ResponsesCustomTool.
+type ResponsesCustomTool struct {
+	// Description Description of the custom tool.
+	Description *string `json:"description,omitempty"`
+
+	// Format Optional output format constraint for the freeform tool input (`text` or a `grammar` definition).
+	Format *ResponsesCustomTool_Format `json:"format,omitempty"`
+
+	// Name Custom freeform tool name (for example `apply_patch`).
+	Name string                  `json:"name"`
+	Type ResponsesCustomToolType `json:"type"`
+}
+
+// ResponsesCustomToolFormat0 defines model for ResponsesCustomTool.Format.0.
+type ResponsesCustomToolFormat0 struct {
+	Type ResponsesCustomToolFormat0Type `json:"type"`
+}
+
+// ResponsesCustomToolFormat0Type defines model for ResponsesCustomTool.Format.0.Type.
+type ResponsesCustomToolFormat0Type string
+
+// ResponsesCustomToolFormat1 defines model for ResponsesCustomTool.Format.1.
+type ResponsesCustomToolFormat1 struct {
+	Definition string                           `json:"definition"`
+	Syntax     ResponsesCustomToolFormat1Syntax `json:"syntax"`
+	Type       ResponsesCustomToolFormat1Type   `json:"type"`
+}
+
+// ResponsesCustomToolFormat1Syntax defines model for ResponsesCustomTool.Format.1.Syntax.
+type ResponsesCustomToolFormat1Syntax string
+
+// ResponsesCustomToolFormat1Type defines model for ResponsesCustomTool.Format.1.Type.
+type ResponsesCustomToolFormat1Type string
+
+// ResponsesCustomTool_Format Optional output format constraint for the freeform tool input (`text` or a `grammar` definition).
+type ResponsesCustomTool_Format struct {
+	union json.RawMessage
+}
+
+// ResponsesCustomToolType defines model for ResponsesCustomTool.Type.
+type ResponsesCustomToolType string
+
+// ResponsesCustomToolCall defines model for ResponsesCustomToolCall.
+type ResponsesCustomToolCall struct {
+	// CallId Call identifier to match with the corresponding `custom_tool_call_output` item.
+	CallId string  `json:"call_id"`
+	Id     *string `json:"id,omitempty"`
+
+	// Input Raw freeform input string generated for the custom tool.
+	Input string `json:"input"`
+
+	// Name Name of the custom tool to invoke.
+	Name   string                         `json:"name"`
+	Status *ResponsesCustomToolCallStatus `json:"status,omitempty"`
+	Type   ResponsesCustomToolCallType    `json:"type"`
+}
+
+// ResponsesCustomToolCallStatus defines model for ResponsesCustomToolCall.Status.
+type ResponsesCustomToolCallStatus string
+
+// ResponsesCustomToolCallType defines model for ResponsesCustomToolCall.Type.
+type ResponsesCustomToolCallType string
+
+// ResponsesCustomToolCallOutput defines model for ResponsesCustomToolCallOutput.
+type ResponsesCustomToolCallOutput struct {
+	// CallId Identifier matching the prior `custom_tool_call.call_id`.
+	CallId string `json:"call_id"`
+
+	// Output Result of executing the custom tool.
+	Output string                            `json:"output"`
+	Type   ResponsesCustomToolCallOutputType `json:"type"`
+}
+
+// ResponsesCustomToolCallOutputType defines model for ResponsesCustomToolCallOutput.Type.
+type ResponsesCustomToolCallOutputType string
+
+// ResponsesFunctionCall defines model for ResponsesFunctionCall.
+type ResponsesFunctionCall struct {
+	// Arguments JSON-encoded string of function arguments.
+	Arguments string `json:"arguments"`
+
+	// CallId Call identifier to match with the corresponding `function_call_output` item.
+	CallId string  `json:"call_id"`
+	Id     *string `json:"id,omitempty"`
+
+	// Name Name of the function to invoke.
+	Name string `json:"name"`
+
+	// Namespace Namespace of the tool when declared inside a `namespace` tool group.
+	Namespace *string                      `json:"namespace,omitempty"`
+	Status    *ResponsesFunctionCallStatus `json:"status,omitempty"`
+	Type      ResponsesFunctionCallType    `json:"type"`
+}
+
+// ResponsesFunctionCallStatus defines model for ResponsesFunctionCall.Status.
+type ResponsesFunctionCallStatus string
+
+// ResponsesFunctionCallType defines model for ResponsesFunctionCall.Type.
+type ResponsesFunctionCallType string
+
+// ResponsesFunctionCallOutput defines model for ResponsesFunctionCallOutput.
+type ResponsesFunctionCallOutput struct {
+	// CallId Identifier matching the prior `function_call.call_id`.
+	CallId string `json:"call_id"`
+
+	// Output Result of executing the function, as a string or array of text/image content parts.
+	Output ResponsesFunctionCallOutput_Output `json:"output"`
+	Type   ResponsesFunctionCallOutputType    `json:"type"`
+}
+
+// ResponsesFunctionCallOutputOutput0 defines model for ResponsesFunctionCallOutput.Output.0.
+type ResponsesFunctionCallOutputOutput0 = string
+
+// ResponsesFunctionCallOutputOutput1 defines model for ResponsesFunctionCallOutput.Output.1.
+type ResponsesFunctionCallOutputOutput1 = []ResponsesInputContentPart
+
+// ResponsesFunctionCallOutput_Output Result of executing the function, as a string or array of text/image content parts.
+type ResponsesFunctionCallOutput_Output struct {
+	union json.RawMessage
+}
+
+// ResponsesFunctionCallOutputType defines model for ResponsesFunctionCallOutput.Type.
+type ResponsesFunctionCallOutputType string
+
+// ResponsesFunctionTool defines model for ResponsesFunctionTool.
+type ResponsesFunctionTool struct {
+	// Description Description of what the function does and when to call it.
+	Description *string `json:"description,omitempty"`
+
+	// Name Function name the model will call.
+	Name string `json:"name"`
+
+	// Parameters JSON Schema object describing the function arguments.
+	Parameters *map[string]interface{} `json:"parameters,omitempty"`
+
+	// Strict Whether to enforce strict JSON Schema adherence on generated arguments.
+	Strict *bool                     `json:"strict,omitempty"`
+	Type   ResponsesFunctionToolType `json:"type"`
+}
+
+// ResponsesFunctionToolType defines model for ResponsesFunctionTool.Type.
+type ResponsesFunctionToolType string
+
+// ResponsesInputContentPart A text or image part inside a message or tool output.
+type ResponsesInputContentPart struct {
+	union json.RawMessage
+}
+
+// ResponsesInputContentPart0 defines model for ResponsesInputContentPart.0.
+type ResponsesInputContentPart0 struct {
+	// Text Text content of the message part.
+	Text string                         `json:"text"`
+	Type ResponsesInputContentPart0Type `json:"type"`
+}
+
+// ResponsesInputContentPart0Type defines model for ResponsesInputContentPart.0.Type.
+type ResponsesInputContentPart0Type string
+
+// ResponsesInputContentPart1 defines model for ResponsesInputContentPart.1.
+type ResponsesInputContentPart1 struct {
+	// Detail Optional image detail hint.
+	Detail *ResponsesInputContentPart1Detail `json:"detail,omitempty"`
+
+	// ImageUrl HTTPS URL or base64 data URI of the image (supported on multimodal models such as `zai-org/GLM-5.3-Flash` and `deepseek-ai/DeepSeek-V4.1-Flash-1017`).
+	ImageUrl string                         `json:"image_url"`
+	Type     ResponsesInputContentPart1Type `json:"type"`
+}
+
+// ResponsesInputContentPart1Detail Optional image detail hint.
+type ResponsesInputContentPart1Detail string
+
+// ResponsesInputContentPart1Type defines model for ResponsesInputContentPart.1.Type.
+type ResponsesInputContentPart1Type string
+
+// ResponsesInputItem An item in the conversation history passed to `input`.
+type ResponsesInputItem struct {
+	union json.RawMessage
+}
+
+// ResponsesInputMessage defines model for ResponsesInputMessage.
+type ResponsesInputMessage struct {
+	// Content Message text or an array of structured content parts.
+	Content ResponsesInputMessage_Content `json:"content"`
+
+	// Role Message role.
+	Role ResponsesInputMessageRole `json:"role"`
+
+	// Type Optional item type discriminator (`message`).
+	Type *ResponsesInputMessageType `json:"type,omitempty"`
+}
+
+// ResponsesInputMessageContent0 defines model for ResponsesInputMessage.Content.0.
+type ResponsesInputMessageContent0 = string
+
+// ResponsesInputMessageContent1 defines model for ResponsesInputMessage.Content.1.
+type ResponsesInputMessageContent1 = []ResponsesInputContentPart
+
+// ResponsesInputMessage_Content Message text or an array of structured content parts.
+type ResponsesInputMessage_Content struct {
+	union json.RawMessage
+}
+
+// ResponsesInputMessageRole Message role.
+type ResponsesInputMessageRole string
+
+// ResponsesInputMessageType Optional item type discriminator (`message`).
+type ResponsesInputMessageType string
+
+// ResponsesNamespaceTool Groups related function tools under a shared namespace (such as an MCP server name). Function calls preserve the `namespace` field on the emitted `function_call` item.
+type ResponsesNamespaceTool struct {
+	// Description Optional description of the tool namespace.
+	Description *string `json:"description,omitempty"`
+
+	// Name Namespace identifier.
+	Name  string                     `json:"name"`
+	Tools []ResponsesFunctionTool    `json:"tools"`
+	Type  ResponsesNamespaceToolType `json:"type"`
+}
+
+// ResponsesNamespaceToolType defines model for ResponsesNamespaceTool.Type.
+type ResponsesNamespaceToolType string
+
+// ResponsesObject defines model for ResponsesObject.
+type ResponsesObject struct {
+	// Background Always `false` on Together; background execution is not supported.
+	Background *bool `json:"background,omitempty"`
+
+	// CompletedAt Unix timestamp (in seconds) when the response completed.
+	CompletedAt *int `json:"completed_at,omitempty"`
+
+	// CreatedAt Unix timestamp (in seconds) when the response was created.
+	CreatedAt int `json:"created_at"`
+
+	// Error Error object populated when `status` is `failed`.
+	Error *struct {
+		Code    *string `json:"code,omitempty"`
+		Message *string `json:"message,omitempty"`
+	} `json:"error,omitempty"`
+	FrequencyPenalty *float32 `json:"frequency_penalty,omitempty"`
+
+	// Id Unique identifier for the response.
+	Id string `json:"id"`
+
+	// IncompleteDetails Details explaining why a response ended with `status` set to `incomplete` (for example `max_output_tokens`).
+	IncompleteDetails *struct {
+		Reason *string `json:"reason,omitempty"`
+	} `json:"incomplete_details,omitempty"`
+
+	// Instructions System instructions echoed from the request, if provided.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// MaxOutputTokens Maximum output token limit echoed from the request.
+	MaxOutputTokens *int               `json:"max_output_tokens,omitempty"`
+	Metadata        *map[string]string `json:"metadata,omitempty"`
+
+	// Model Model ID that generated the response.
+	Model string `json:"model"`
+
+	// Object Object type, always `response`.
+	Object ResponsesObjectObject `json:"object"`
+
+	// Output Ordered list of output items generated by the model (reasoning, messages, and tool calls).
+	Output []ResponsesOutputItem `json:"output"`
+
+	// ParallelToolCalls Whether parallel tool calls were enabled.
+	ParallelToolCalls *bool    `json:"parallel_tool_calls,omitempty"`
+	PresencePenalty   *float32 `json:"presence_penalty,omitempty"`
+	PromptCacheKey    *string  `json:"prompt_cache_key,omitempty"`
+
+	// Reasoning Reasoning configuration for reasoning-capable models. Exact effort behavior depends on the selected model's chat template.
+	Reasoning   *ResponsesReasoningConfig `json:"reasoning,omitempty"`
+	ServiceTier *string                   `json:"service_tier,omitempty"`
+
+	// Status Terminal or in-progress status of the response.
+	Status ResponsesObjectStatus `json:"status"`
+
+	// Store Always stateless on Together; responses are not stored server-side.
+	Store       *bool    `json:"store,omitempty"`
+	Temperature *float32 `json:"temperature,omitempty"`
+
+	// Text Controls the format and verbosity of generated text output.
+	Text *ResponsesTextConfig `json:"text,omitempty"`
+
+	// ToolChoice Controls whether and which tool the model calls (`auto`, `required`, `none`, or a specific named function).
+	ToolChoice  *ResponsesToolChoice `json:"tool_choice,omitempty"`
+	Tools       *[]ResponsesTool     `json:"tools,omitempty"`
+	TopLogprobs *int                 `json:"top_logprobs,omitempty"`
+	TopP        *float32             `json:"top_p,omitempty"`
+	Truncation  *string              `json:"truncation,omitempty"`
+	Usage       *ResponsesUsage      `json:"usage,omitempty"`
+}
+
+// ResponsesObjectObject Object type, always `response`.
+type ResponsesObjectObject string
+
+// ResponsesObjectStatus Terminal or in-progress status of the response.
+type ResponsesObjectStatus string
+
+// ResponsesOutputItem An output item generated by the model.
+type ResponsesOutputItem struct {
+	union json.RawMessage
+}
+
+// ResponsesOutputMessage defines model for ResponsesOutputMessage.
+type ResponsesOutputMessage struct {
+	Content []ResponsesOutputText         `json:"content"`
+	Id      string                        `json:"id"`
+	Role    ResponsesOutputMessageRole    `json:"role"`
+	Status  *ResponsesOutputMessageStatus `json:"status,omitempty"`
+	Type    ResponsesOutputMessageType    `json:"type"`
+}
+
+// ResponsesOutputMessageRole defines model for ResponsesOutputMessage.Role.
+type ResponsesOutputMessageRole string
+
+// ResponsesOutputMessageStatus defines model for ResponsesOutputMessage.Status.
+type ResponsesOutputMessageStatus string
+
+// ResponsesOutputMessageType defines model for ResponsesOutputMessage.Type.
+type ResponsesOutputMessageType string
+
+// ResponsesOutputText defines model for ResponsesOutputText.
+type ResponsesOutputText struct {
+	Annotations *[]map[string]interface{} `json:"annotations,omitempty"`
+
+	// Text Generated text content.
+	Text string                  `json:"text"`
+	Type ResponsesOutputTextType `json:"type"`
+}
+
+// ResponsesOutputTextType defines model for ResponsesOutputText.Type.
+type ResponsesOutputTextType string
+
+// ResponsesReasoningConfig Reasoning configuration for reasoning-capable models. Exact effort behavior depends on the selected model's chat template.
+type ResponsesReasoningConfig struct {
+	// Effort Controls how much reasoning effort the model applies.
+	Effort *ResponsesReasoningConfigEffort `json:"effort,omitempty"`
+
+	// Summary Accepted for OpenAI SDK compatibility. Together returns full reasoning text in `reasoning.content` and leaves `reasoning.summary` empty.
+	Summary *ResponsesReasoningConfigSummary `json:"summary,omitempty"`
+}
+
+// ResponsesReasoningConfigEffort Controls how much reasoning effort the model applies.
+type ResponsesReasoningConfigEffort string
+
+// ResponsesReasoningConfigSummary Accepted for OpenAI SDK compatibility. Together returns full reasoning text in `reasoning.content` and leaves `reasoning.summary` empty.
+type ResponsesReasoningConfigSummary string
+
+// ResponsesReasoningItem defines model for ResponsesReasoningItem.
+type ResponsesReasoningItem struct {
+	// Content Full reasoning text parts emitted by reasoning-capable models.
+	Content *[]struct {
+		Text string                            `json:"text"`
+		Type ResponsesReasoningItemContentType `json:"type"`
+	} `json:"content,omitempty"`
+
+	// EncryptedContent Base64-encoded copy of the reasoning text returned when `include` contains `reasoning.encrypted_content`. Can be replayed on subsequent turns in stateless conversations.
+	EncryptedContent *string                       `json:"encrypted_content,omitempty"`
+	Id               string                        `json:"id"`
+	Status           *ResponsesReasoningItemStatus `json:"status,omitempty"`
+
+	// Summary Reasoning summary parts (always empty on Together).
+	Summary *[]map[string]interface{}  `json:"summary,omitempty"`
+	Type    ResponsesReasoningItemType `json:"type"`
+}
+
+// ResponsesReasoningItemContentType defines model for ResponsesReasoningItem.Content.Type.
+type ResponsesReasoningItemContentType string
+
+// ResponsesReasoningItemStatus defines model for ResponsesReasoningItem.Status.
+type ResponsesReasoningItemStatus string
+
+// ResponsesReasoningItemType defines model for ResponsesReasoningItem.Type.
+type ResponsesReasoningItemType string
+
+// ResponsesStreamEvent Server-Sent Event emitted when `stream` is `true`. Streams start with `response.created` and `response.in_progress`, emit item and delta events (`response.output_item.added`, `response.content_part.added`, `response.output_text.delta`, `response.reasoning_text.delta`, `response.function_call_arguments.delta`, `response.output_text.done`, `response.reasoning_text.done`, `response.function_call_arguments.done`, `response.content_part.done`, `response.output_item.done`), and end with a terminal event (`response.completed`, `response.incomplete`, `response.failed`, or `error`).
+type ResponsesStreamEvent struct {
+	// Arguments Final JSON-encoded arguments string for `function_call_arguments.done` events.
+	Arguments *string `json:"arguments,omitempty"`
+
+	// ContentIndex Index of the content part within the output item.
+	ContentIndex *int `json:"content_index,omitempty"`
+
+	// Delta Incremental text, reasoning text, or function-call argument chunk.
+	Delta *string `json:"delta,omitempty"`
+
+	// Item An output item generated by the model.
+	Item *ResponsesOutputItem `json:"item,omitempty"`
+
+	// ItemId Identifier of the output item this event applies to.
+	ItemId *string `json:"item_id,omitempty"`
+
+	// OutputIndex Index of the output item in `response.output`.
+	OutputIndex *int `json:"output_index,omitempty"`
+
+	// Part Content part object for `content_part.added` and `content_part.done` events.
+	Part     *map[string]interface{} `json:"part,omitempty"`
+	Response *ResponsesObject        `json:"response,omitempty"`
+
+	// SequenceNumber Monotonically increasing sequence number for events in the stream.
+	SequenceNumber *int `json:"sequence_number,omitempty"`
+
+	// Text Final text for `output_text.done` or `reasoning_text.done` events.
+	Text *string `json:"text,omitempty"`
+
+	// Type Streaming event type.
+	Type ResponsesStreamEventType `json:"type"`
+}
+
+// ResponsesStreamEventType Streaming event type.
+type ResponsesStreamEventType string
+
+// ResponsesTextConfig Controls the format and verbosity of generated text output.
+type ResponsesTextConfig struct {
+	Format *ResponsesTextConfig_Format `json:"format,omitempty"`
+
+	// Verbosity Optional output verbosity hint.
+	Verbosity *ResponsesTextConfigVerbosity `json:"verbosity,omitempty"`
+}
+
+// ResponsesTextConfigFormat0 defines model for ResponsesTextConfig.Format.0.
+type ResponsesTextConfigFormat0 struct {
+	Type ResponsesTextConfigFormat0Type `json:"type"`
+}
+
+// ResponsesTextConfigFormat0Type defines model for ResponsesTextConfig.Format.0.Type.
+type ResponsesTextConfigFormat0Type string
+
+// ResponsesTextConfigFormat1 defines model for ResponsesTextConfig.Format.1.
+type ResponsesTextConfigFormat1 struct {
+	Type ResponsesTextConfigFormat1Type `json:"type"`
+}
+
+// ResponsesTextConfigFormat1Type defines model for ResponsesTextConfig.Format.1.Type.
+type ResponsesTextConfigFormat1Type string
+
+// ResponsesTextConfigFormat2 defines model for ResponsesTextConfig.Format.2.
+type ResponsesTextConfigFormat2 struct {
+	// Description Optional description of the expected output schema.
+	Description *string `json:"description,omitempty"`
+
+	// Name Name identifying the JSON schema.
+	Name string `json:"name"`
+
+	// Schema JSON Schema constraining the model output.
+	Schema map[string]interface{} `json:"schema"`
+
+	// Strict Whether to enforce strict schema conformance.
+	Strict *bool                          `json:"strict,omitempty"`
+	Type   ResponsesTextConfigFormat2Type `json:"type"`
+}
+
+// ResponsesTextConfigFormat2Type defines model for ResponsesTextConfig.Format.2.Type.
+type ResponsesTextConfigFormat2Type string
+
+// ResponsesTextConfig_Format defines model for ResponsesTextConfig.Format.
+type ResponsesTextConfig_Format struct {
+	union json.RawMessage
+}
+
+// ResponsesTextConfigVerbosity Optional output verbosity hint.
+type ResponsesTextConfigVerbosity string
+
+// ResponsesTool A tool definition available to the model.
+type ResponsesTool struct {
+	union json.RawMessage
+}
+
+// ResponsesToolChoice Controls whether and which tool the model calls (`auto`, `required`, `none`, or a specific named function).
+type ResponsesToolChoice struct {
+	union json.RawMessage
+}
+
+// ResponsesToolChoice0 defines model for ResponsesToolChoice.0.
+type ResponsesToolChoice0 string
+
+// ResponsesToolChoice1 defines model for ResponsesToolChoice.1.
+type ResponsesToolChoice1 struct {
+	// Name Name of the function tool the model must call.
+	Name string                   `json:"name"`
+	Type ResponsesToolChoice1Type `json:"type"`
+}
+
+// ResponsesToolChoice1Type defines model for ResponsesToolChoice.1.Type.
+type ResponsesToolChoice1Type string
+
+// ResponsesToolSearchCall defines model for ResponsesToolSearchCall.
+type ResponsesToolSearchCall struct {
+	// Arguments Search query arguments generated by the model.
+	Arguments *map[string]interface{} `json:"arguments,omitempty"`
+
+	// CallId Call identifier to match with the corresponding `tool_search_output` item.
+	CallId    string                            `json:"call_id"`
+	Execution *ResponsesToolSearchCallExecution `json:"execution,omitempty"`
+	Id        *string                           `json:"id,omitempty"`
+	Status    *ResponsesToolSearchCallStatus    `json:"status,omitempty"`
+	Type      ResponsesToolSearchCallType       `json:"type"`
+}
+
+// ResponsesToolSearchCallExecution defines model for ResponsesToolSearchCall.Execution.
+type ResponsesToolSearchCallExecution string
+
+// ResponsesToolSearchCallStatus defines model for ResponsesToolSearchCall.Status.
+type ResponsesToolSearchCallStatus string
+
+// ResponsesToolSearchCallType defines model for ResponsesToolSearchCall.Type.
+type ResponsesToolSearchCallType string
+
+// ResponsesToolSearchOutput defines model for ResponsesToolSearchOutput.
+type ResponsesToolSearchOutput struct {
+	// CallId Identifier matching the prior `tool_search_call.call_id`.
+	CallId    string                              `json:"call_id"`
+	Execution *ResponsesToolSearchOutputExecution `json:"execution,omitempty"`
+	Status    *ResponsesToolSearchOutputStatus    `json:"status,omitempty"`
+
+	// Tools Matching tool definitions discovered by the client to load for the next turn.
+	Tools []ResponsesToolSearchOutput_Tools_Item `json:"tools"`
+	Type  ResponsesToolSearchOutputType          `json:"type"`
+}
+
+// ResponsesToolSearchOutputExecution defines model for ResponsesToolSearchOutput.Execution.
+type ResponsesToolSearchOutputExecution string
+
+// ResponsesToolSearchOutputStatus defines model for ResponsesToolSearchOutput.Status.
+type ResponsesToolSearchOutputStatus string
+
+// ResponsesToolSearchOutput_Tools_Item defines model for ResponsesToolSearchOutput.tools.Item.
+type ResponsesToolSearchOutput_Tools_Item struct {
+	union json.RawMessage
+}
+
+// ResponsesToolSearchOutputType defines model for ResponsesToolSearchOutput.Type.
+type ResponsesToolSearchOutputType string
+
+// ResponsesToolSearchTool Declares a client-executed deferred tool discovery tool. When the model emits a `tool_search_call`, the client resolves matching schemas locally and returns them in a `tool_search_output` item on the next turn.
+type ResponsesToolSearchTool struct {
+	// Description Optional description of the client search tool.
+	Description *string `json:"description,omitempty"`
+
+	// Execution Must be `client`; server-hosted tool search is not supported.
+	Execution *ResponsesToolSearchToolExecution `json:"execution,omitempty"`
+
+	// Parameters Optional JSON Schema for the search query arguments.
+	Parameters *map[string]interface{}     `json:"parameters,omitempty"`
+	Type       ResponsesToolSearchToolType `json:"type"`
+}
+
+// ResponsesToolSearchToolExecution Must be `client`; server-hosted tool search is not supported.
+type ResponsesToolSearchToolExecution string
+
+// ResponsesToolSearchToolType defines model for ResponsesToolSearchTool.Type.
+type ResponsesToolSearchToolType string
+
+// ResponsesUsage defines model for ResponsesUsage.
+type ResponsesUsage struct {
+	// InputTokens Total input tokens processed, including cached tokens.
+	InputTokens        int `json:"input_tokens"`
+	InputTokensDetails *struct {
+		// CacheWriteTokens Input tokens written to the prefix cache.
+		CacheWriteTokens *int `json:"cache_write_tokens,omitempty"`
+
+		// CachedTokens Input tokens served from Together's automatic prefix cache.
+		CachedTokens *int `json:"cached_tokens,omitempty"`
+	} `json:"input_tokens_details,omitempty"`
+
+	// OutputTokens Total generated tokens, including reasoning tokens.
+	OutputTokens        int `json:"output_tokens"`
+	OutputTokensDetails *struct {
+		// ReasoningTokens Reasoning tokens included in `output_tokens`.
+		ReasoningTokens *int `json:"reasoning_tokens,omitempty"`
+	} `json:"output_tokens_details,omitempty"`
+
+	// TotalTokens Sum of `input_tokens` and `output_tokens`.
+	TotalTokens int `json:"total_tokens"`
+}
+
 // RevisionDetailResponse Deployment configuration captured for one retained revision.
 type RevisionDetailResponse struct {
 	// Args Arguments passed to the container command.
@@ -13768,11 +15298,15 @@ type VolumeServiceListOrganizationModelsParams struct {
 
 // ConfigServiceListProjectConfigsParams defines parameters for ConfigServiceListProjectConfigs.
 type ConfigServiceListProjectConfigsParams struct {
-	ReferenceModelId *string `form:"referenceModelId,omitempty" json:"referenceModelId,omitempty"`
-	ReferenceModel   *string `form:"referenceModel,omitempty" json:"referenceModel,omitempty"`
-	Limit            *int    `form:"limit,omitempty" json:"limit,omitempty"`
-	After            *string `form:"after,omitempty" json:"after,omitempty"`
+	ReferenceModelId *string                                       `form:"referenceModelId,omitempty" json:"referenceModelId,omitempty"`
+	ReferenceModel   *string                                       `form:"referenceModel,omitempty" json:"referenceModel,omitempty"`
+	Limit            *int                                          `form:"limit,omitempty" json:"limit,omitempty"`
+	After            *string                                       `form:"after,omitempty" json:"after,omitempty"`
+	Channel          *ConfigServiceListProjectConfigsParamsChannel `form:"channel,omitempty" json:"channel,omitempty"`
 }
+
+// ConfigServiceListProjectConfigsParamsChannel defines parameters for ConfigServiceListProjectConfigs.
+type ConfigServiceListProjectConfigsParamsChannel string
 
 // EndpointServiceListEndpointsParams defines parameters for EndpointServiceListEndpoints.
 type EndpointServiceListEndpointsParams struct {
@@ -14085,6 +15619,9 @@ type SubmitQueueJobJSONRequestBody = QueueJobRequest
 
 // RerankJSONRequestBody defines body for Rerank for application/json ContentType.
 type RerankJSONRequestBody = RerankRequest
+
+// ResponsesJSONRequestBody defines body for Responses for application/json ContentType.
+type ResponsesJSONRequestBody = ResponsesCreateRequest
 
 // CreateModelResourcesJSONRequestBody defines body for CreateModelResources for application/json ContentType.
 type CreateModelResourcesJSONRequestBody = RLCreateModelResourcesRequest
@@ -18312,6 +19849,1000 @@ func (t *RerankRequest_Documents) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsResponsesCreateRequestInput0 returns the union data inside the ResponsesCreateRequest_Input as a ResponsesCreateRequestInput0
+func (t ResponsesCreateRequest_Input) AsResponsesCreateRequestInput0() (ResponsesCreateRequestInput0, error) {
+	var body ResponsesCreateRequestInput0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCreateRequestInput0 overwrites any union data inside the ResponsesCreateRequest_Input as the provided ResponsesCreateRequestInput0
+func (t *ResponsesCreateRequest_Input) FromResponsesCreateRequestInput0(v ResponsesCreateRequestInput0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCreateRequestInput0 performs a merge with any union data inside the ResponsesCreateRequest_Input, using the provided ResponsesCreateRequestInput0
+func (t *ResponsesCreateRequest_Input) MergeResponsesCreateRequestInput0(v ResponsesCreateRequestInput0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCreateRequestInput1 returns the union data inside the ResponsesCreateRequest_Input as a ResponsesCreateRequestInput1
+func (t ResponsesCreateRequest_Input) AsResponsesCreateRequestInput1() (ResponsesCreateRequestInput1, error) {
+	var body ResponsesCreateRequestInput1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCreateRequestInput1 overwrites any union data inside the ResponsesCreateRequest_Input as the provided ResponsesCreateRequestInput1
+func (t *ResponsesCreateRequest_Input) FromResponsesCreateRequestInput1(v ResponsesCreateRequestInput1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCreateRequestInput1 performs a merge with any union data inside the ResponsesCreateRequest_Input, using the provided ResponsesCreateRequestInput1
+func (t *ResponsesCreateRequest_Input) MergeResponsesCreateRequestInput1(v ResponsesCreateRequestInput1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesCreateRequest_Input) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesCreateRequest_Input) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesCustomToolFormat0 returns the union data inside the ResponsesCustomTool_Format as a ResponsesCustomToolFormat0
+func (t ResponsesCustomTool_Format) AsResponsesCustomToolFormat0() (ResponsesCustomToolFormat0, error) {
+	var body ResponsesCustomToolFormat0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomToolFormat0 overwrites any union data inside the ResponsesCustomTool_Format as the provided ResponsesCustomToolFormat0
+func (t *ResponsesCustomTool_Format) FromResponsesCustomToolFormat0(v ResponsesCustomToolFormat0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomToolFormat0 performs a merge with any union data inside the ResponsesCustomTool_Format, using the provided ResponsesCustomToolFormat0
+func (t *ResponsesCustomTool_Format) MergeResponsesCustomToolFormat0(v ResponsesCustomToolFormat0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCustomToolFormat1 returns the union data inside the ResponsesCustomTool_Format as a ResponsesCustomToolFormat1
+func (t ResponsesCustomTool_Format) AsResponsesCustomToolFormat1() (ResponsesCustomToolFormat1, error) {
+	var body ResponsesCustomToolFormat1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomToolFormat1 overwrites any union data inside the ResponsesCustomTool_Format as the provided ResponsesCustomToolFormat1
+func (t *ResponsesCustomTool_Format) FromResponsesCustomToolFormat1(v ResponsesCustomToolFormat1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomToolFormat1 performs a merge with any union data inside the ResponsesCustomTool_Format, using the provided ResponsesCustomToolFormat1
+func (t *ResponsesCustomTool_Format) MergeResponsesCustomToolFormat1(v ResponsesCustomToolFormat1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesCustomTool_Format) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesCustomTool_Format) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesFunctionCallOutputOutput0 returns the union data inside the ResponsesFunctionCallOutput_Output as a ResponsesFunctionCallOutputOutput0
+func (t ResponsesFunctionCallOutput_Output) AsResponsesFunctionCallOutputOutput0() (ResponsesFunctionCallOutputOutput0, error) {
+	var body ResponsesFunctionCallOutputOutput0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionCallOutputOutput0 overwrites any union data inside the ResponsesFunctionCallOutput_Output as the provided ResponsesFunctionCallOutputOutput0
+func (t *ResponsesFunctionCallOutput_Output) FromResponsesFunctionCallOutputOutput0(v ResponsesFunctionCallOutputOutput0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionCallOutputOutput0 performs a merge with any union data inside the ResponsesFunctionCallOutput_Output, using the provided ResponsesFunctionCallOutputOutput0
+func (t *ResponsesFunctionCallOutput_Output) MergeResponsesFunctionCallOutputOutput0(v ResponsesFunctionCallOutputOutput0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesFunctionCallOutputOutput1 returns the union data inside the ResponsesFunctionCallOutput_Output as a ResponsesFunctionCallOutputOutput1
+func (t ResponsesFunctionCallOutput_Output) AsResponsesFunctionCallOutputOutput1() (ResponsesFunctionCallOutputOutput1, error) {
+	var body ResponsesFunctionCallOutputOutput1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionCallOutputOutput1 overwrites any union data inside the ResponsesFunctionCallOutput_Output as the provided ResponsesFunctionCallOutputOutput1
+func (t *ResponsesFunctionCallOutput_Output) FromResponsesFunctionCallOutputOutput1(v ResponsesFunctionCallOutputOutput1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionCallOutputOutput1 performs a merge with any union data inside the ResponsesFunctionCallOutput_Output, using the provided ResponsesFunctionCallOutputOutput1
+func (t *ResponsesFunctionCallOutput_Output) MergeResponsesFunctionCallOutputOutput1(v ResponsesFunctionCallOutputOutput1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesFunctionCallOutput_Output) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesFunctionCallOutput_Output) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesInputContentPart0 returns the union data inside the ResponsesInputContentPart as a ResponsesInputContentPart0
+func (t ResponsesInputContentPart) AsResponsesInputContentPart0() (ResponsesInputContentPart0, error) {
+	var body ResponsesInputContentPart0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesInputContentPart0 overwrites any union data inside the ResponsesInputContentPart as the provided ResponsesInputContentPart0
+func (t *ResponsesInputContentPart) FromResponsesInputContentPart0(v ResponsesInputContentPart0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesInputContentPart0 performs a merge with any union data inside the ResponsesInputContentPart, using the provided ResponsesInputContentPart0
+func (t *ResponsesInputContentPart) MergeResponsesInputContentPart0(v ResponsesInputContentPart0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesInputContentPart1 returns the union data inside the ResponsesInputContentPart as a ResponsesInputContentPart1
+func (t ResponsesInputContentPart) AsResponsesInputContentPart1() (ResponsesInputContentPart1, error) {
+	var body ResponsesInputContentPart1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesInputContentPart1 overwrites any union data inside the ResponsesInputContentPart as the provided ResponsesInputContentPart1
+func (t *ResponsesInputContentPart) FromResponsesInputContentPart1(v ResponsesInputContentPart1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesInputContentPart1 performs a merge with any union data inside the ResponsesInputContentPart, using the provided ResponsesInputContentPart1
+func (t *ResponsesInputContentPart) MergeResponsesInputContentPart1(v ResponsesInputContentPart1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesInputContentPart) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesInputContentPart) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesInputMessage returns the union data inside the ResponsesInputItem as a ResponsesInputMessage
+func (t ResponsesInputItem) AsResponsesInputMessage() (ResponsesInputMessage, error) {
+	var body ResponsesInputMessage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesInputMessage overwrites any union data inside the ResponsesInputItem as the provided ResponsesInputMessage
+func (t *ResponsesInputItem) FromResponsesInputMessage(v ResponsesInputMessage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesInputMessage performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesInputMessage
+func (t *ResponsesInputItem) MergeResponsesInputMessage(v ResponsesInputMessage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesReasoningItem returns the union data inside the ResponsesInputItem as a ResponsesReasoningItem
+func (t ResponsesInputItem) AsResponsesReasoningItem() (ResponsesReasoningItem, error) {
+	var body ResponsesReasoningItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesReasoningItem overwrites any union data inside the ResponsesInputItem as the provided ResponsesReasoningItem
+func (t *ResponsesInputItem) FromResponsesReasoningItem(v ResponsesReasoningItem) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesReasoningItem performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesReasoningItem
+func (t *ResponsesInputItem) MergeResponsesReasoningItem(v ResponsesReasoningItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesFunctionCall returns the union data inside the ResponsesInputItem as a ResponsesFunctionCall
+func (t ResponsesInputItem) AsResponsesFunctionCall() (ResponsesFunctionCall, error) {
+	var body ResponsesFunctionCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionCall overwrites any union data inside the ResponsesInputItem as the provided ResponsesFunctionCall
+func (t *ResponsesInputItem) FromResponsesFunctionCall(v ResponsesFunctionCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionCall performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesFunctionCall
+func (t *ResponsesInputItem) MergeResponsesFunctionCall(v ResponsesFunctionCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesFunctionCallOutput returns the union data inside the ResponsesInputItem as a ResponsesFunctionCallOutput
+func (t ResponsesInputItem) AsResponsesFunctionCallOutput() (ResponsesFunctionCallOutput, error) {
+	var body ResponsesFunctionCallOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionCallOutput overwrites any union data inside the ResponsesInputItem as the provided ResponsesFunctionCallOutput
+func (t *ResponsesInputItem) FromResponsesFunctionCallOutput(v ResponsesFunctionCallOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionCallOutput performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesFunctionCallOutput
+func (t *ResponsesInputItem) MergeResponsesFunctionCallOutput(v ResponsesFunctionCallOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCustomToolCall returns the union data inside the ResponsesInputItem as a ResponsesCustomToolCall
+func (t ResponsesInputItem) AsResponsesCustomToolCall() (ResponsesCustomToolCall, error) {
+	var body ResponsesCustomToolCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomToolCall overwrites any union data inside the ResponsesInputItem as the provided ResponsesCustomToolCall
+func (t *ResponsesInputItem) FromResponsesCustomToolCall(v ResponsesCustomToolCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomToolCall performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesCustomToolCall
+func (t *ResponsesInputItem) MergeResponsesCustomToolCall(v ResponsesCustomToolCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCustomToolCallOutput returns the union data inside the ResponsesInputItem as a ResponsesCustomToolCallOutput
+func (t ResponsesInputItem) AsResponsesCustomToolCallOutput() (ResponsesCustomToolCallOutput, error) {
+	var body ResponsesCustomToolCallOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomToolCallOutput overwrites any union data inside the ResponsesInputItem as the provided ResponsesCustomToolCallOutput
+func (t *ResponsesInputItem) FromResponsesCustomToolCallOutput(v ResponsesCustomToolCallOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomToolCallOutput performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesCustomToolCallOutput
+func (t *ResponsesInputItem) MergeResponsesCustomToolCallOutput(v ResponsesCustomToolCallOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesToolSearchCall returns the union data inside the ResponsesInputItem as a ResponsesToolSearchCall
+func (t ResponsesInputItem) AsResponsesToolSearchCall() (ResponsesToolSearchCall, error) {
+	var body ResponsesToolSearchCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolSearchCall overwrites any union data inside the ResponsesInputItem as the provided ResponsesToolSearchCall
+func (t *ResponsesInputItem) FromResponsesToolSearchCall(v ResponsesToolSearchCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolSearchCall performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesToolSearchCall
+func (t *ResponsesInputItem) MergeResponsesToolSearchCall(v ResponsesToolSearchCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesToolSearchOutput returns the union data inside the ResponsesInputItem as a ResponsesToolSearchOutput
+func (t ResponsesInputItem) AsResponsesToolSearchOutput() (ResponsesToolSearchOutput, error) {
+	var body ResponsesToolSearchOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolSearchOutput overwrites any union data inside the ResponsesInputItem as the provided ResponsesToolSearchOutput
+func (t *ResponsesInputItem) FromResponsesToolSearchOutput(v ResponsesToolSearchOutput) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolSearchOutput performs a merge with any union data inside the ResponsesInputItem, using the provided ResponsesToolSearchOutput
+func (t *ResponsesInputItem) MergeResponsesToolSearchOutput(v ResponsesToolSearchOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesInputItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesInputItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesInputMessageContent0 returns the union data inside the ResponsesInputMessage_Content as a ResponsesInputMessageContent0
+func (t ResponsesInputMessage_Content) AsResponsesInputMessageContent0() (ResponsesInputMessageContent0, error) {
+	var body ResponsesInputMessageContent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesInputMessageContent0 overwrites any union data inside the ResponsesInputMessage_Content as the provided ResponsesInputMessageContent0
+func (t *ResponsesInputMessage_Content) FromResponsesInputMessageContent0(v ResponsesInputMessageContent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesInputMessageContent0 performs a merge with any union data inside the ResponsesInputMessage_Content, using the provided ResponsesInputMessageContent0
+func (t *ResponsesInputMessage_Content) MergeResponsesInputMessageContent0(v ResponsesInputMessageContent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesInputMessageContent1 returns the union data inside the ResponsesInputMessage_Content as a ResponsesInputMessageContent1
+func (t ResponsesInputMessage_Content) AsResponsesInputMessageContent1() (ResponsesInputMessageContent1, error) {
+	var body ResponsesInputMessageContent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesInputMessageContent1 overwrites any union data inside the ResponsesInputMessage_Content as the provided ResponsesInputMessageContent1
+func (t *ResponsesInputMessage_Content) FromResponsesInputMessageContent1(v ResponsesInputMessageContent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesInputMessageContent1 performs a merge with any union data inside the ResponsesInputMessage_Content, using the provided ResponsesInputMessageContent1
+func (t *ResponsesInputMessage_Content) MergeResponsesInputMessageContent1(v ResponsesInputMessageContent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesInputMessage_Content) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesInputMessage_Content) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesOutputMessage returns the union data inside the ResponsesOutputItem as a ResponsesOutputMessage
+func (t ResponsesOutputItem) AsResponsesOutputMessage() (ResponsesOutputMessage, error) {
+	var body ResponsesOutputMessage
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesOutputMessage overwrites any union data inside the ResponsesOutputItem as the provided ResponsesOutputMessage
+func (t *ResponsesOutputItem) FromResponsesOutputMessage(v ResponsesOutputMessage) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesOutputMessage performs a merge with any union data inside the ResponsesOutputItem, using the provided ResponsesOutputMessage
+func (t *ResponsesOutputItem) MergeResponsesOutputMessage(v ResponsesOutputMessage) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesReasoningItem returns the union data inside the ResponsesOutputItem as a ResponsesReasoningItem
+func (t ResponsesOutputItem) AsResponsesReasoningItem() (ResponsesReasoningItem, error) {
+	var body ResponsesReasoningItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesReasoningItem overwrites any union data inside the ResponsesOutputItem as the provided ResponsesReasoningItem
+func (t *ResponsesOutputItem) FromResponsesReasoningItem(v ResponsesReasoningItem) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesReasoningItem performs a merge with any union data inside the ResponsesOutputItem, using the provided ResponsesReasoningItem
+func (t *ResponsesOutputItem) MergeResponsesReasoningItem(v ResponsesReasoningItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesFunctionCall returns the union data inside the ResponsesOutputItem as a ResponsesFunctionCall
+func (t ResponsesOutputItem) AsResponsesFunctionCall() (ResponsesFunctionCall, error) {
+	var body ResponsesFunctionCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionCall overwrites any union data inside the ResponsesOutputItem as the provided ResponsesFunctionCall
+func (t *ResponsesOutputItem) FromResponsesFunctionCall(v ResponsesFunctionCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionCall performs a merge with any union data inside the ResponsesOutputItem, using the provided ResponsesFunctionCall
+func (t *ResponsesOutputItem) MergeResponsesFunctionCall(v ResponsesFunctionCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCustomToolCall returns the union data inside the ResponsesOutputItem as a ResponsesCustomToolCall
+func (t ResponsesOutputItem) AsResponsesCustomToolCall() (ResponsesCustomToolCall, error) {
+	var body ResponsesCustomToolCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomToolCall overwrites any union data inside the ResponsesOutputItem as the provided ResponsesCustomToolCall
+func (t *ResponsesOutputItem) FromResponsesCustomToolCall(v ResponsesCustomToolCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomToolCall performs a merge with any union data inside the ResponsesOutputItem, using the provided ResponsesCustomToolCall
+func (t *ResponsesOutputItem) MergeResponsesCustomToolCall(v ResponsesCustomToolCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesToolSearchCall returns the union data inside the ResponsesOutputItem as a ResponsesToolSearchCall
+func (t ResponsesOutputItem) AsResponsesToolSearchCall() (ResponsesToolSearchCall, error) {
+	var body ResponsesToolSearchCall
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolSearchCall overwrites any union data inside the ResponsesOutputItem as the provided ResponsesToolSearchCall
+func (t *ResponsesOutputItem) FromResponsesToolSearchCall(v ResponsesToolSearchCall) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolSearchCall performs a merge with any union data inside the ResponsesOutputItem, using the provided ResponsesToolSearchCall
+func (t *ResponsesOutputItem) MergeResponsesToolSearchCall(v ResponsesToolSearchCall) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesOutputItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesOutputItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesTextConfigFormat0 returns the union data inside the ResponsesTextConfig_Format as a ResponsesTextConfigFormat0
+func (t ResponsesTextConfig_Format) AsResponsesTextConfigFormat0() (ResponsesTextConfigFormat0, error) {
+	var body ResponsesTextConfigFormat0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesTextConfigFormat0 overwrites any union data inside the ResponsesTextConfig_Format as the provided ResponsesTextConfigFormat0
+func (t *ResponsesTextConfig_Format) FromResponsesTextConfigFormat0(v ResponsesTextConfigFormat0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesTextConfigFormat0 performs a merge with any union data inside the ResponsesTextConfig_Format, using the provided ResponsesTextConfigFormat0
+func (t *ResponsesTextConfig_Format) MergeResponsesTextConfigFormat0(v ResponsesTextConfigFormat0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesTextConfigFormat1 returns the union data inside the ResponsesTextConfig_Format as a ResponsesTextConfigFormat1
+func (t ResponsesTextConfig_Format) AsResponsesTextConfigFormat1() (ResponsesTextConfigFormat1, error) {
+	var body ResponsesTextConfigFormat1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesTextConfigFormat1 overwrites any union data inside the ResponsesTextConfig_Format as the provided ResponsesTextConfigFormat1
+func (t *ResponsesTextConfig_Format) FromResponsesTextConfigFormat1(v ResponsesTextConfigFormat1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesTextConfigFormat1 performs a merge with any union data inside the ResponsesTextConfig_Format, using the provided ResponsesTextConfigFormat1
+func (t *ResponsesTextConfig_Format) MergeResponsesTextConfigFormat1(v ResponsesTextConfigFormat1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesTextConfigFormat2 returns the union data inside the ResponsesTextConfig_Format as a ResponsesTextConfigFormat2
+func (t ResponsesTextConfig_Format) AsResponsesTextConfigFormat2() (ResponsesTextConfigFormat2, error) {
+	var body ResponsesTextConfigFormat2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesTextConfigFormat2 overwrites any union data inside the ResponsesTextConfig_Format as the provided ResponsesTextConfigFormat2
+func (t *ResponsesTextConfig_Format) FromResponsesTextConfigFormat2(v ResponsesTextConfigFormat2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesTextConfigFormat2 performs a merge with any union data inside the ResponsesTextConfig_Format, using the provided ResponsesTextConfigFormat2
+func (t *ResponsesTextConfig_Format) MergeResponsesTextConfigFormat2(v ResponsesTextConfigFormat2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesTextConfig_Format) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesTextConfig_Format) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesFunctionTool returns the union data inside the ResponsesTool as a ResponsesFunctionTool
+func (t ResponsesTool) AsResponsesFunctionTool() (ResponsesFunctionTool, error) {
+	var body ResponsesFunctionTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionTool overwrites any union data inside the ResponsesTool as the provided ResponsesFunctionTool
+func (t *ResponsesTool) FromResponsesFunctionTool(v ResponsesFunctionTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionTool performs a merge with any union data inside the ResponsesTool, using the provided ResponsesFunctionTool
+func (t *ResponsesTool) MergeResponsesFunctionTool(v ResponsesFunctionTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesCustomTool returns the union data inside the ResponsesTool as a ResponsesCustomTool
+func (t ResponsesTool) AsResponsesCustomTool() (ResponsesCustomTool, error) {
+	var body ResponsesCustomTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesCustomTool overwrites any union data inside the ResponsesTool as the provided ResponsesCustomTool
+func (t *ResponsesTool) FromResponsesCustomTool(v ResponsesCustomTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesCustomTool performs a merge with any union data inside the ResponsesTool, using the provided ResponsesCustomTool
+func (t *ResponsesTool) MergeResponsesCustomTool(v ResponsesCustomTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesToolSearchTool returns the union data inside the ResponsesTool as a ResponsesToolSearchTool
+func (t ResponsesTool) AsResponsesToolSearchTool() (ResponsesToolSearchTool, error) {
+	var body ResponsesToolSearchTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolSearchTool overwrites any union data inside the ResponsesTool as the provided ResponsesToolSearchTool
+func (t *ResponsesTool) FromResponsesToolSearchTool(v ResponsesToolSearchTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolSearchTool performs a merge with any union data inside the ResponsesTool, using the provided ResponsesToolSearchTool
+func (t *ResponsesTool) MergeResponsesToolSearchTool(v ResponsesToolSearchTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesNamespaceTool returns the union data inside the ResponsesTool as a ResponsesNamespaceTool
+func (t ResponsesTool) AsResponsesNamespaceTool() (ResponsesNamespaceTool, error) {
+	var body ResponsesNamespaceTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesNamespaceTool overwrites any union data inside the ResponsesTool as the provided ResponsesNamespaceTool
+func (t *ResponsesTool) FromResponsesNamespaceTool(v ResponsesNamespaceTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesNamespaceTool performs a merge with any union data inside the ResponsesTool, using the provided ResponsesNamespaceTool
+func (t *ResponsesTool) MergeResponsesNamespaceTool(v ResponsesNamespaceTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesTool) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesTool) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesToolChoice0 returns the union data inside the ResponsesToolChoice as a ResponsesToolChoice0
+func (t ResponsesToolChoice) AsResponsesToolChoice0() (ResponsesToolChoice0, error) {
+	var body ResponsesToolChoice0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolChoice0 overwrites any union data inside the ResponsesToolChoice as the provided ResponsesToolChoice0
+func (t *ResponsesToolChoice) FromResponsesToolChoice0(v ResponsesToolChoice0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolChoice0 performs a merge with any union data inside the ResponsesToolChoice, using the provided ResponsesToolChoice0
+func (t *ResponsesToolChoice) MergeResponsesToolChoice0(v ResponsesToolChoice0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesToolChoice1 returns the union data inside the ResponsesToolChoice as a ResponsesToolChoice1
+func (t ResponsesToolChoice) AsResponsesToolChoice1() (ResponsesToolChoice1, error) {
+	var body ResponsesToolChoice1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesToolChoice1 overwrites any union data inside the ResponsesToolChoice as the provided ResponsesToolChoice1
+func (t *ResponsesToolChoice) FromResponsesToolChoice1(v ResponsesToolChoice1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesToolChoice1 performs a merge with any union data inside the ResponsesToolChoice, using the provided ResponsesToolChoice1
+func (t *ResponsesToolChoice) MergeResponsesToolChoice1(v ResponsesToolChoice1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesToolChoice) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesToolChoice) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResponsesFunctionTool returns the union data inside the ResponsesToolSearchOutput_Tools_Item as a ResponsesFunctionTool
+func (t ResponsesToolSearchOutput_Tools_Item) AsResponsesFunctionTool() (ResponsesFunctionTool, error) {
+	var body ResponsesFunctionTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesFunctionTool overwrites any union data inside the ResponsesToolSearchOutput_Tools_Item as the provided ResponsesFunctionTool
+func (t *ResponsesToolSearchOutput_Tools_Item) FromResponsesFunctionTool(v ResponsesFunctionTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesFunctionTool performs a merge with any union data inside the ResponsesToolSearchOutput_Tools_Item, using the provided ResponsesFunctionTool
+func (t *ResponsesToolSearchOutput_Tools_Item) MergeResponsesFunctionTool(v ResponsesFunctionTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResponsesNamespaceTool returns the union data inside the ResponsesToolSearchOutput_Tools_Item as a ResponsesNamespaceTool
+func (t ResponsesToolSearchOutput_Tools_Item) AsResponsesNamespaceTool() (ResponsesNamespaceTool, error) {
+	var body ResponsesNamespaceTool
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResponsesNamespaceTool overwrites any union data inside the ResponsesToolSearchOutput_Tools_Item as the provided ResponsesNamespaceTool
+func (t *ResponsesToolSearchOutput_Tools_Item) FromResponsesNamespaceTool(v ResponsesNamespaceTool) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResponsesNamespaceTool performs a merge with any union data inside the ResponsesToolSearchOutput_Tools_Item, using the provided ResponsesNamespaceTool
+func (t *ResponsesToolSearchOutput_Tools_Item) MergeResponsesNamespaceTool(v ResponsesNamespaceTool) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResponsesToolSearchOutput_Tools_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResponsesToolSearchOutput_Tools_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsHTTPAutoscalingConfig returns the union data inside the RevisionDetailResponse_Autoscaling as a HTTPAutoscalingConfig
 func (t RevisionDetailResponse_Autoscaling) AsHTTPAutoscalingConfig() (HTTPAutoscalingConfig, error) {
 	var body HTTPAutoscalingConfig
@@ -19669,7 +22200,7 @@ type ClientInterface interface {
 
 	// GetBillingUsage Get billing usage
 	//
-	// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
 	//
 	// Corresponds with GET /v1/billing/usage (the `GetBillingUsage` operationId).
 	GetBillingUsage(ctx context.Context, params *GetBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -20668,6 +23199,32 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/rerank (the `Rerank` operationId).
 	Rerank(ctx context.Context, body RerankJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResponsesWithBody Create response
+	//
+	// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+	//
+	// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+	//
+	// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/responses (the `Responses` operationId).
+	ResponsesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// Responses Create response
+	//
+	// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+	//
+	// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+	//
+	// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/responses (the `Responses` operationId).
+	Responses(ctx context.Context, body ResponsesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListCheckpoints List checkpoints
 	//
@@ -22084,7 +24641,7 @@ func (c *Client) PostV1BatchesIdCancel(ctx context.Context, id string, reqEditor
 
 // GetBillingUsage Get billing usage
 //
-// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
 //
 // Corresponds with GET /v1/billing/usage (the `GetBillingUsage` operationId).
 func (c *Client) GetBillingUsage(ctx context.Context, params *GetBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -24158,6 +26715,52 @@ func (c *Client) RerankWithBody(ctx context.Context, contentType string, body io
 // Corresponds with POST /v1/rerank (the `Rerank` operationId).
 func (c *Client) Rerank(ctx context.Context, body RerankJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRerankRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResponsesWithBody Create response
+//
+// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+//
+// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+//
+// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/responses (the `Responses` operationId).
+func (c *Client) ResponsesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResponsesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// Responses Create response
+//
+// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+//
+// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+//
+// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/responses (the `Responses` operationId).
+func (c *Client) Responses(ctx context.Context, body ResponsesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResponsesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -30756,6 +33359,46 @@ func NewRerankRequestWithBody(server string, contentType string, body io.Reader)
 	return req, nil
 }
 
+// NewResponsesRequest calls the generic Responses builder with application/json body
+func NewResponsesRequest(server string, body ResponsesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResponsesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewResponsesRequestWithBody constructs an http.Request for the Responses method, with any body, and a specified content type
+func NewResponsesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/responses")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListCheckpointsRequest constructs an http.Request for the ListCheckpoints method
 func NewListCheckpointsRequest(server string, params *ListCheckpointsParams) (*http.Request, error) {
 	var err error
@@ -32799,6 +35442,18 @@ func NewConfigServiceListProjectConfigsRequest(server string, projectId string, 
 		if params.After != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Channel != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "channel", *params.Channel, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -37384,7 +40039,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBillingUsageWithResponse Get billing usage
 	//
-	// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -38499,6 +41154,32 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/rerank (the `Rerank` operationId).
 	RerankWithResponse(ctx context.Context, body RerankJSONRequestBody, reqEditors ...RequestEditorFn) (*RerankResponse2, error)
+
+	// ResponsesWithBodyWithResponse Create response
+	//
+	// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+	//
+	// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+	//
+	// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/responses (the `Responses` operationId).
+	ResponsesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResponsesResponse, error)
+
+	// ResponsesWithResponse Create response
+	//
+	// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+	//
+	// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+	//
+	// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/responses (the `Responses` operationId).
+	ResponsesWithResponse(ctx context.Context, body ResponsesJSONRequestBody, reqEditors ...RequestEditorFn) (*ResponsesResponse, error)
 
 	// ListCheckpointsWithResponse List checkpoints
 	//
@@ -40264,6 +42945,8 @@ type GetBillingUsageResponse struct {
 	JSON404 *ErrorData
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorData
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorData
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -40294,6 +42977,11 @@ func (r GetBillingUsageResponse) GetJSON404() *ErrorData {
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r GetBillingUsageResponse) GetJSON500() *ErrorData {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetBillingUsageResponse) GetJSON503() *ErrorData {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -43014,8 +45702,14 @@ type PostV1FilesUploadResponse struct {
 	JSON400 *ErrorData
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *ErrorData
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorData
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorData
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorData
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorData
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -43033,9 +45727,24 @@ func (r PostV1FilesUploadResponse) GetJSON401() *ErrorData {
 	return r.JSON401
 }
 
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r PostV1FilesUploadResponse) GetJSON402() *ErrorData {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PostV1FilesUploadResponse) GetJSON403() *ErrorData {
+	return r.JSON403
+}
+
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
 func (r PostV1FilesUploadResponse) GetJSON500() *ErrorData {
 	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostV1FilesUploadResponse) GetJSON503() *ErrorData {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -44441,6 +47150,89 @@ func (r RerankResponse2) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RerankResponse2) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResponsesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResponsesObject
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorData
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorData
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorData
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorData
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorData
+	// JSON504 the response for an HTTP 504 `application/json` response
+	JSON504 *ErrorData
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ResponsesResponse) GetJSON200() *ResponsesObject {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ResponsesResponse) GetJSON400() *ErrorData {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResponsesResponse) GetJSON401() *ErrorData {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ResponsesResponse) GetJSON404() *ErrorData {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ResponsesResponse) GetJSON429() *ErrorData {
+	return r.JSON429
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ResponsesResponse) GetJSON503() *ErrorData {
+	return r.JSON503
+}
+
+// GetJSON504 returns the response for an HTTP 504 `application/json` response
+func (r ResponsesResponse) GetJSON504() *ErrorData {
+	return r.JSON504
+}
+
+// GetBody returns the raw response body bytes
+func (r ResponsesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResponsesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResponsesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResponsesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -50024,7 +52816,7 @@ func (c *ClientWithResponses) PostV1BatchesIdCancelWithResponse(ctx context.Cont
 
 // GetBillingUsageWithResponse Get billing usage
 //
-// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC).
+// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -51791,6 +54583,44 @@ func (c *ClientWithResponses) RerankWithResponse(ctx context.Context, body Reran
 		return nil, err
 	}
 	return ParseRerankResponse2(rsp)
+}
+
+// ResponsesWithBodyWithResponse Create response
+//
+// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+//
+// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+//
+// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/responses (the `Responses` operationId).
+func (c *ClientWithResponses) ResponsesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResponsesResponse, error) {
+	rsp, err := c.ResponsesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResponsesResponse(rsp)
+}
+
+// ResponsesWithResponse Create response
+//
+// Create a model response using the OpenAI Responses API format, supporting streaming, function calling, custom tools, client-side `tool_search`, structured outputs, and reasoning.
+//
+// Requests are **stateless**: Together does not persist responses or conversation state, so pass the full conversation history in `input` on every turn.
+//
+// For dedicated model inference, send requests to `https://api-inference.together.ai/v1/responses` with your endpoint string as `model`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/responses (the `Responses` operationId).
+func (c *ClientWithResponses) ResponsesWithResponse(ctx context.Context, body ResponsesJSONRequestBody, reqEditors ...RequestEditorFn) (*ResponsesResponse, error) {
+	rsp, err := c.Responses(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResponsesResponse(rsp)
 }
 
 // ListCheckpointsWithResponse List checkpoints
@@ -54320,6 +57150,13 @@ func ParseGetBillingUsageResponse(rsp *http.Response) (*GetBillingUsageResponse,
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	return response, nil
@@ -56246,12 +59083,33 @@ func ParsePostV1FilesUploadResponse(rsp *http.Response) (*PostV1FilesUploadRespo
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorData
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -57234,6 +60092,77 @@ func ParseRerankResponse2(rsp *http.Response) (*RerankResponse2, error) {
 			return nil, err
 		}
 		response.JSON504 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResponsesResponse parses an HTTP response from a ResponsesWithResponse call
+func ParseResponsesResponse(rsp *http.Response) (*ResponsesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResponsesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResponsesObject
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (text/event-stream) unsupported
 
 	}
 
