@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-11
+
+- Breaking: the upstream spec split the billing usage line item into a fixed and a usage variant. `BillingUsageLineItem` is now a discriminated union, so its `AppliedCredit`, `Attributes`, `Cost`, `PricingDimensions`, `ProductName`, `Quantity` and `UnitPrice` fields were removed. Read them through `AsFixedBillingLineItem` or `AsUsageBillingLineItem`.
+- Removed `BillingUsageLineItemAppliedCreditType` and its `CREDIT`, `POSTPAID` and `PREPAID` constants. Use `FixedBillingLineItemAppliedCreditType` or `UsageBillingLineItemAppliedCreditType` instead.
+- Added `FixedBillingLineItem` and `UsageBillingLineItem`, with the `FixedBillingLineItemType` and `UsageBillingLineItemType` enums. `BillingUsageLineItem` gained `Discriminator`, `ValueByDiscriminator`, `MarshalJSON`, `UnmarshalJSON` and the `From...` and `Merge...` helpers.
+- Added the `GetOrganizationBillingUsage` operation: `Client.GetOrganizationBillingUsage`, `ClientWithResponses.GetOrganizationBillingUsageWithResponse`, `NewGetOrganizationBillingUsageRequest`, `ParseGetOrganizationBillingUsageResponse`, `GetOrganizationBillingUsageParams` with its `day` and `hour` granularity values, and `GetOrganizationBillingUsageResponse`.
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained the new billing usage methods, so custom implementations or mocks must add them.
+- Breaking: removed `JSON504` and `GetJSON504` from `WhoamiResponse2`.
+- Bumped the Go toolchain to 1.26.12 in `go.mod` and `Dockerfile.dev`, which fixes three `net/http` standard library vulnerabilities (GO-2026-7049, GO-2026-7051 and GO-2026-7052).
+
 ## v0.9.0, 2026-12-04
 
 - Breaking: the upstream spec dropped the `canopylabs/orpheus-3b-0.1-ft` text-to-speech model, so `AudioSpeechRequestModel0Canopylabsorpheus3b01Ft` was removed.

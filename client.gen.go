@@ -307,27 +307,6 @@ func (e BatchJobStatus) Valid() bool {
 	}
 }
 
-// Defines values for BillingUsageLineItemAppliedCreditType.
-const (
-	BillingUsageLineItemAppliedCreditTypeCREDIT   BillingUsageLineItemAppliedCreditType = "CREDIT"
-	BillingUsageLineItemAppliedCreditTypePOSTPAID BillingUsageLineItemAppliedCreditType = "POSTPAID"
-	BillingUsageLineItemAppliedCreditTypePREPAID  BillingUsageLineItemAppliedCreditType = "PREPAID"
-)
-
-// Valid indicates whether the value is a known member of the BillingUsageLineItemAppliedCreditType enum.
-func (e BillingUsageLineItemAppliedCreditType) Valid() bool {
-	switch e {
-	case BillingUsageLineItemAppliedCreditTypeCREDIT:
-		return true
-	case BillingUsageLineItemAppliedCreditTypePOSTPAID:
-		return true
-	case BillingUsageLineItemAppliedCreditTypePREPAID:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for BillingUsageReportCurrency.
 const (
 	BillingUsageReportCurrencyUSD BillingUsageReportCurrency = "USD"
@@ -2647,6 +2626,42 @@ func (e FinishReason) Valid() bool {
 	}
 }
 
+// Defines values for FixedBillingLineItemAppliedCreditType.
+const (
+	FixedBillingLineItemAppliedCreditTypeCREDIT   FixedBillingLineItemAppliedCreditType = "CREDIT"
+	FixedBillingLineItemAppliedCreditTypePOSTPAID FixedBillingLineItemAppliedCreditType = "POSTPAID"
+	FixedBillingLineItemAppliedCreditTypePREPAID  FixedBillingLineItemAppliedCreditType = "PREPAID"
+)
+
+// Valid indicates whether the value is a known member of the FixedBillingLineItemAppliedCreditType enum.
+func (e FixedBillingLineItemAppliedCreditType) Valid() bool {
+	switch e {
+	case FixedBillingLineItemAppliedCreditTypeCREDIT:
+		return true
+	case FixedBillingLineItemAppliedCreditTypePOSTPAID:
+		return true
+	case FixedBillingLineItemAppliedCreditTypePREPAID:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FixedBillingLineItemType.
+const (
+	FixedBillingLineItemTypeFixed FixedBillingLineItemType = "fixed"
+)
+
+// Valid indicates whether the value is a known member of the FixedBillingLineItemType enum.
+func (e FixedBillingLineItemType) Valid() bool {
+	switch e {
+	case FixedBillingLineItemTypeFixed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FullTrainingTypeType.
 const (
 	FullTrainingTypeTypeFull FullTrainingTypeType = "Full"
@@ -4879,6 +4894,42 @@ func (e UpdateDeploymentRequestGpuType) Valid() bool {
 	}
 }
 
+// Defines values for UsageBillingLineItemAppliedCreditType.
+const (
+	UsageBillingLineItemAppliedCreditTypeCREDIT   UsageBillingLineItemAppliedCreditType = "CREDIT"
+	UsageBillingLineItemAppliedCreditTypePOSTPAID UsageBillingLineItemAppliedCreditType = "POSTPAID"
+	UsageBillingLineItemAppliedCreditTypePREPAID  UsageBillingLineItemAppliedCreditType = "PREPAID"
+)
+
+// Valid indicates whether the value is a known member of the UsageBillingLineItemAppliedCreditType enum.
+func (e UsageBillingLineItemAppliedCreditType) Valid() bool {
+	switch e {
+	case UsageBillingLineItemAppliedCreditTypeCREDIT:
+		return true
+	case UsageBillingLineItemAppliedCreditTypePOSTPAID:
+		return true
+	case UsageBillingLineItemAppliedCreditTypePREPAID:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageBillingLineItemType.
+const (
+	UsageBillingLineItemTypeUsage UsageBillingLineItemType = "usage"
+)
+
+// Valid indicates whether the value is a known member of the UsageBillingLineItemType enum.
+func (e UsageBillingLineItemType) Valid() bool {
+	switch e {
+	case UsageBillingLineItemTypeUsage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VideoFrameImageInputFrame1.
 const (
 	VideoFrameImageInputFrame1First VideoFrameImageInputFrame1 = "first"
@@ -5413,6 +5464,24 @@ func (e PostV1ImagesGenerationsJSONBodyResponseFormat) Valid() bool {
 	case PostV1ImagesGenerationsJSONBodyResponseFormatBase64:
 		return true
 	case PostV1ImagesGenerationsJSONBodyResponseFormatUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetOrganizationBillingUsageParamsGranularity.
+const (
+	GetOrganizationBillingUsageParamsGranularityDay  GetOrganizationBillingUsageParamsGranularity = "day"
+	GetOrganizationBillingUsageParamsGranularityHour GetOrganizationBillingUsageParamsGranularity = "hour"
+)
+
+// Valid indicates whether the value is a known member of the GetOrganizationBillingUsageParamsGranularity enum.
+func (e GetOrganizationBillingUsageParamsGranularity) Valid() bool {
+	switch e {
+	case GetOrganizationBillingUsageParamsGranularityDay:
+		return true
+	case GetOrganizationBillingUsageParamsGranularityHour:
 		return true
 	default:
 		return false
@@ -6187,40 +6256,18 @@ type BatchJobWithWarning struct {
 	Warning *string   `json:"warning,omitempty"`
 }
 
-// BillingUsageLineItem defines model for BillingUsageLineItem.
+// BillingUsageLineItem A billing usage line item. The `type` field indicates which fields are present.
 type BillingUsageLineItem struct {
-	// AppliedCredit Credit covering this usage. Omitted for uncovered usage.
-	AppliedCredit *struct {
-		Type BillingUsageLineItemAppliedCreditType `json:"type"`
-	} `json:"applied_credit,omitempty"`
-
-	// Attributes Resource identifiers for attribution, varying by product.
-	Attributes map[string]string `json:"attributes"`
-
-	// Cost Total cost for this line item in USD as a decimal string.
-	Cost string `json:"cost"`
-
-	// PricingDimensions Rate-determining dimensions (varies by product). Passthrough from Metronome pricing group values.
-	PricingDimensions map[string]string `json:"pricing_dimensions"`
-
-	// ProductName Metronome product name (e.g. 'Serverless Inference - Input Tokens').
-	ProductName string `json:"product_name"`
-
-	// Quantity Total usage for the window in the product's native unit (GPU-hours, tokens, ...) as a decimal string.
-	Quantity string `json:"quantity"`
-
-	// UnitPrice Per-unit price in USD as a decimal string.
-	UnitPrice string `json:"unit_price"`
+	union json.RawMessage
 }
 
-// BillingUsageLineItemAppliedCreditType defines model for BillingUsageLineItem.AppliedCredit.Type.
-type BillingUsageLineItemAppliedCreditType string
-
-// BillingUsageReport defines model for BillingUsageReport.
+// BillingUsageReport Paginated billing usage for one organization and month.
 type BillingUsageReport struct {
 	// BillingPeriod Billing month (YYYY-MM).
-	BillingPeriod string                     `json:"billing_period"`
-	Currency      BillingUsageReportCurrency `json:"currency"`
+	BillingPeriod string `json:"billing_period"`
+
+	// Currency Currency of the reported costs. Always `USD`.
+	Currency BillingUsageReportCurrency `json:"currency"`
 
 	// Data Time windows containing usage line items.
 	Data []BillingUsageWindow `json:"data"`
@@ -6232,20 +6279,22 @@ type BillingUsageReport struct {
 	LatestWindowEnd time.Time `json:"latest_window_end"`
 
 	// NextCursor Opaque cursor for the next page; null when this is the last page.
-	NextCursor string                   `json:"next_cursor"`
-	Object     BillingUsageReportObject `json:"object"`
+	NextCursor string `json:"next_cursor"`
+
+	// Object Object type. Always `list`.
+	Object BillingUsageReportObject `json:"object"`
 
 	// OrganizationId ID of the organization the report belongs to.
 	OrganizationId string `json:"organization_id"`
 }
 
-// BillingUsageReportCurrency defines model for BillingUsageReport.Currency.
+// BillingUsageReportCurrency Currency of the reported costs. Always `USD`.
 type BillingUsageReportCurrency string
 
-// BillingUsageReportObject defines model for BillingUsageReport.Object.
+// BillingUsageReportObject Object type. Always `list`.
 type BillingUsageReportObject string
 
-// BillingUsageWindow defines model for BillingUsageWindow.
+// BillingUsageWindow Usage line items for one time window.
 type BillingUsageWindow struct {
 	// Date Day this window covers (UTC, YYYY-MM-DD). Present for both granularities.
 	Date string `json:"date"`
@@ -10558,6 +10607,39 @@ type FinetuneTruncatedList struct {
 // FinishReason defines model for FinishReason.
 type FinishReason string
 
+// FixedBillingLineItem A fixed commitment charge in a billing window, such as a reservation.
+type FixedBillingLineItem struct {
+	// AppliedCredit Credit covering this usage. Omitted for uncovered usage.
+	AppliedCredit *struct {
+		// Type Kind of credit covering this line item.
+		Type FixedBillingLineItemAppliedCreditType `json:"type"`
+	} `json:"applied_credit,omitempty"`
+
+	// Attributes Resource identifiers for attribution, varying by product.
+	Attributes map[string]string `json:"attributes"`
+
+	// Cost Total cost for this line item in USD as a decimal string.
+	Cost string `json:"cost"`
+
+	// PricingDimensions Rate-determining dimensions (varies by product). Passthrough from Metronome pricing group values.
+	PricingDimensions map[string]string `json:"pricing_dimensions"`
+
+	// ProductName Metronome product name (e.g. 'Serverless Inference - Input Tokens').
+	ProductName string `json:"product_name"`
+
+	// Prorated True when the line item is one window's share of a fixed commitment spread across its billing period.
+	Prorated *bool `json:"prorated,omitempty"`
+
+	// Type A fixed commitment charge, such as a reservation.
+	Type FixedBillingLineItemType `json:"type"`
+}
+
+// FixedBillingLineItemAppliedCreditType Kind of credit covering this line item.
+type FixedBillingLineItemAppliedCreditType string
+
+// FixedBillingLineItemType A fixed commitment charge, such as a reservation.
+type FixedBillingLineItemType string
+
 // FullTrainingType defines model for FullTrainingType.
 type FullTrainingType struct {
 	Type FullTrainingTypeType `json:"type"`
@@ -14390,6 +14472,42 @@ type UpdateVolumeRequest struct {
 	Type *VolumeType `json:"type,omitempty"`
 }
 
+// UsageBillingLineItem Metered spend in a billing window.
+type UsageBillingLineItem struct {
+	// AppliedCredit Credit covering this usage. Omitted for uncovered usage.
+	AppliedCredit *struct {
+		// Type Kind of credit covering this line item.
+		Type UsageBillingLineItemAppliedCreditType `json:"type"`
+	} `json:"applied_credit,omitempty"`
+
+	// Attributes Resource identifiers for attribution, varying by product.
+	Attributes map[string]string `json:"attributes"`
+
+	// Cost Total cost for this line item in USD as a decimal string.
+	Cost string `json:"cost"`
+
+	// PricingDimensions Rate-determining dimensions (varies by product). Passthrough from Metronome pricing group values.
+	PricingDimensions map[string]string `json:"pricing_dimensions"`
+
+	// ProductName Metronome product name (e.g. 'Serverless Inference - Input Tokens').
+	ProductName string `json:"product_name"`
+
+	// Quantity Total usage for the window in the product's native unit (GPU-hours, tokens, ...) as a decimal string.
+	Quantity string `json:"quantity"`
+
+	// Type Metered spend.
+	Type UsageBillingLineItemType `json:"type"`
+
+	// UnitPrice Per-unit price in USD as a decimal string.
+	UnitPrice string `json:"unit_price"`
+}
+
+// UsageBillingLineItemAppliedCreditType Kind of credit covering this line item.
+type UsageBillingLineItemAppliedCreditType string
+
+// UsageBillingLineItemType Metered spend.
+type UsageBillingLineItemType string
+
 // UsageData defines model for UsageData.
 type UsageData struct {
 	CompletionTokens int `json:"completion_tokens"`
@@ -15172,6 +15290,18 @@ type PostV1ImagesGenerationsJSONBodyOutputFormat string
 
 // PostV1ImagesGenerationsJSONBodyResponseFormat defines parameters for PostV1ImagesGenerations.
 type PostV1ImagesGenerationsJSONBodyResponseFormat string
+
+// GetOrganizationBillingUsageParams defines parameters for GetOrganizationBillingUsage.
+type GetOrganizationBillingUsageParams struct {
+	Month             *string                                       `form:"month,omitempty" json:"month,omitempty"`
+	Granularity       *GetOrganizationBillingUsageParamsGranularity `form:"granularity,omitempty" json:"granularity,omitempty"`
+	Limit             *int                                          `form:"limit,omitempty" json:"limit,omitempty"`
+	After             *string                                       `form:"after,omitempty" json:"after,omitempty"`
+	ProrateFixedSpend *bool                                         `form:"prorate_fixed_spend,omitempty" json:"prorate_fixed_spend,omitempty"`
+}
+
+// GetOrganizationBillingUsageParamsGranularity defines parameters for GetOrganizationBillingUsage.
+type GetOrganizationBillingUsageParamsGranularity string
 
 // ListProjectsParams defines parameters for ListProjects.
 type ListProjectsParams struct {
@@ -16220,6 +16350,107 @@ func (t AudioTranslationResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (t *AudioTranslationResponse) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUsageBillingLineItem returns the union data inside the BillingUsageLineItem as a UsageBillingLineItem
+func (t BillingUsageLineItem) AsUsageBillingLineItem() (UsageBillingLineItem, error) {
+	var body UsageBillingLineItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUsageBillingLineItem overwrites any union data inside the BillingUsageLineItem as the provided UsageBillingLineItem
+func (t *BillingUsageLineItem) FromUsageBillingLineItem(v UsageBillingLineItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"usage"}`))
+	t.union = b
+	return err
+}
+
+// MergeUsageBillingLineItem performs a merge with any union data inside the BillingUsageLineItem, using the provided UsageBillingLineItem
+func (t *BillingUsageLineItem) MergeUsageBillingLineItem(v UsageBillingLineItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"usage"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFixedBillingLineItem returns the union data inside the BillingUsageLineItem as a FixedBillingLineItem
+func (t BillingUsageLineItem) AsFixedBillingLineItem() (FixedBillingLineItem, error) {
+	var body FixedBillingLineItem
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFixedBillingLineItem overwrites any union data inside the BillingUsageLineItem as the provided FixedBillingLineItem
+func (t *BillingUsageLineItem) FromFixedBillingLineItem(v FixedBillingLineItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"fixed"}`))
+	t.union = b
+	return err
+}
+
+// MergeFixedBillingLineItem performs a merge with any union data inside the BillingUsageLineItem, using the provided FixedBillingLineItem
+func (t *BillingUsageLineItem) MergeFixedBillingLineItem(v FixedBillingLineItem) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"fixed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t BillingUsageLineItem) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t BillingUsageLineItem) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "fixed":
+		return t.AsFixedBillingLineItem()
+	case "usage":
+		return t.AsUsageBillingLineItem()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t BillingUsageLineItem) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *BillingUsageLineItem) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -22958,6 +23189,13 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/images/generations (the `PostV1ImagesGenerations` operationId).
 	PostV1ImagesGenerations(ctx context.Context, body PostV1ImagesGenerationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetOrganizationBillingUsage Get organization billing usage
+	//
+	// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC). The organization is derived from the authenticated credential. Accepts organization-scoped API keys and CLI sessions for organization admins; project-scoped API keys cannot access this report.
+	//
+	// Corresponds with GET /v1/org/billing/usage (the `GetOrganizationBillingUsage` operationId).
+	GetOrganizationBillingUsage(ctx context.Context, params *GetOrganizationBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListProjects List available projects
 	//
 	// Retrieve a list of accessible projects.
@@ -24344,7 +24582,7 @@ type ClientInterface interface {
 
 	// Whoami Identify the caller
 	//
-	// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.
+	// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.
 	// For project-scoped credentials, `project.slug` can be used with an endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint inference calls.
 	//
 	// Corresponds with GET /v3/whoami (the `Whoami` operationId).
@@ -26353,6 +26591,23 @@ func (c *Client) PostV1ImagesGenerationsWithBody(ctx context.Context, contentTyp
 // Corresponds with POST /v1/images/generations (the `PostV1ImagesGenerations` operationId).
 func (c *Client) PostV1ImagesGenerations(ctx context.Context, body PostV1ImagesGenerationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostV1ImagesGenerationsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOrganizationBillingUsage Get organization billing usage
+//
+// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC). The organization is derived from the authenticated credential. Accepts organization-scoped API keys and CLI sessions for organization admins; project-scoped API keys cannot access this report.
+//
+// Corresponds with GET /v1/org/billing/usage (the `GetOrganizationBillingUsage` operationId).
+func (c *Client) GetOrganizationBillingUsage(ctx context.Context, params *GetOrganizationBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOrganizationBillingUsageRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -29289,7 +29544,7 @@ func (c *Client) RetrieveVideo(ctx context.Context, id string, reqEditors ...Req
 
 // Whoami Identify the caller
 //
-// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.
+// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.
 // For project-scoped credentials, `project.slug` can be used with an endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint inference calls.
 //
 // Corresponds with GET /v3/whoami (the `Whoami` operationId).
@@ -32963,6 +33218,108 @@ func NewPostV1ImagesGenerationsRequestWithBody(server string, contentType string
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetOrganizationBillingUsageRequest constructs an http.Request for the GetOrganizationBillingUsage method
+func NewGetOrganizationBillingUsageRequest(server string, params *GetOrganizationBillingUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/org/billing/usage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Month != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "month", *params.Month, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Granularity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "granularity", *params.Granularity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProrateFixedSpend != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "prorate_fixed_spend", *params.ProrateFixedSpend, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -40905,6 +41262,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/images/generations (the `PostV1ImagesGenerations` operationId).
 	PostV1ImagesGenerationsWithResponse(ctx context.Context, body PostV1ImagesGenerationsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostV1ImagesGenerationsResponse, error)
 
+	// GetOrganizationBillingUsageWithResponse Get organization billing usage
+	//
+	// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC). The organization is derived from the authenticated credential. Accepts organization-scoped API keys and CLI sessions for organization admins; project-scoped API keys cannot access this report.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/org/billing/usage (the `GetOrganizationBillingUsage` operationId).
+	GetOrganizationBillingUsageWithResponse(ctx context.Context, params *GetOrganizationBillingUsageParams, reqEditors ...RequestEditorFn) (*GetOrganizationBillingUsageResponse, error)
+
 	// ListProjectsWithResponse List available projects
 	//
 	// Retrieve a list of accessible projects.
@@ -42439,7 +42805,7 @@ type ClientWithResponsesInterface interface {
 
 	// WhoamiWithResponse Identify the caller
 	//
-	// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.
+	// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.
 	// For project-scoped credentials, `project.slug` can be used with an endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint inference calls.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -46619,6 +46985,89 @@ func (r PostV1ImagesGenerationsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostV1ImagesGenerationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOrganizationBillingUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BillingUsageReport
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorData
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorData
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorData
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorData
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorData
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorData
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON200() *BillingUsageReport {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON400() *ErrorData {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON401() *ErrorData {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON403() *ErrorData {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON404() *ErrorData {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON429() *ErrorData {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetOrganizationBillingUsageResponse) GetJSON500() *ErrorData {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrganizationBillingUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrganizationBillingUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrganizationBillingUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrganizationBillingUsageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -52475,8 +52924,6 @@ type WhoamiResponse2 struct {
 	JSON500 *ErrorData
 	// JSON503 the response for an HTTP 503 `application/json` response
 	JSON503 *ErrorData
-	// JSON504 the response for an HTTP 504 `application/json` response
-	JSON504 *ErrorData
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -52522,11 +52969,6 @@ func (r WhoamiResponse2) GetJSON500() *ErrorData {
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
 func (r WhoamiResponse2) GetJSON503() *ErrorData {
 	return r.JSON503
-}
-
-// GetJSON504 returns the response for an HTTP 504 `application/json` response
-func (r WhoamiResponse2) GetJSON504() *ErrorData {
-	return r.JSON504
 }
 
 // GetBody returns the raw response body bytes
@@ -54261,6 +54703,21 @@ func (c *ClientWithResponses) PostV1ImagesGenerationsWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParsePostV1ImagesGenerationsResponse(rsp)
+}
+
+// GetOrganizationBillingUsageWithResponse Get organization billing usage
+//
+// Returns an organization's billing usage for a month as cost-annotated line items grouped into time windows. Finalized windows are returned through the end of yesterday at daily granularity, or the last completed hour at hourly granularity (UTC). The organization is derived from the authenticated credential. Accepts organization-scoped API keys and CLI sessions for organization admins; project-scoped API keys cannot access this report.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/org/billing/usage (the `GetOrganizationBillingUsage` operationId).
+func (c *ClientWithResponses) GetOrganizationBillingUsageWithResponse(ctx context.Context, params *GetOrganizationBillingUsageParams, reqEditors ...RequestEditorFn) (*GetOrganizationBillingUsageResponse, error) {
+	rsp, err := c.GetOrganizationBillingUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrganizationBillingUsageResponse(rsp)
 }
 
 // ListProjectsWithResponse List available projects
@@ -56721,7 +57178,7 @@ func (c *ClientWithResponses) RetrieveVideoWithResponse(ctx context.Context, id 
 
 // WhoamiWithResponse Identify the caller
 //
-// Returns identity information for the authenticated caller. Accepts project API keys and user session JWTs. The response `type` indicates which fields are present.
+// Returns identity information for the authenticated caller. Accepts project API keys, organization API keys, and user session JWTs. The response `type` indicates which fields are present.
 // For project-scoped credentials, `project.slug` can be used with an endpoint slug as `<project_slug>/<endpoint_slug>` to form the `model` value in dedicated endpoint inference calls.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -59684,6 +60141,74 @@ func ParsePostV1ImagesGenerationsResponse(rsp *http.Response) (*PostV1ImagesGene
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOrganizationBillingUsageResponse parses an HTTP response from a GetOrganizationBillingUsageWithResponse call
+func ParseGetOrganizationBillingUsageResponse(rsp *http.Response) (*GetOrganizationBillingUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOrganizationBillingUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingUsageReport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
 
 	}
 
@@ -63891,13 +64416,6 @@ func ParseWhoamiResponse2(rsp *http.Response) (*WhoamiResponse2, error) {
 			return nil, err
 		}
 		response.JSON503 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
-		var dest ErrorData
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON504 = &dest
 
 	}
 
