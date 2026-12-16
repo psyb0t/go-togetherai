@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-16
+
+- Added the capacity check operation: `Client.CapacityServiceCheckCapacity`, `ClientWithResponses.CapacityServiceCheckCapacityWithResponse`, `NewCapacityServiceCheckCapacityRequest`, `ParseCapacityServiceCheckCapacityResponse`, `CapacityServiceCheckCapacityParams` and `CapacityServiceCheckCapacityResponse`.
+- Added the `GPUClusterCapacity` type, which reports GPU, capacity pool, preemptible and shared storage availability.
+- Added the `OrderBy` query parameter to `ListTrainingSessionsParams`, with the `ListTrainingSessionsParamsOrderBy` type and its `created_at` and `updated_at` values, plain, `asc` and `desc`.
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gained `CapacityServiceCheckCapacity` and `CapacityServiceCheckCapacityWithResponse`, so custom implementations or mocks must add them.
+
 ## v0.10.0, 2026-12-11
 
 - Breaking: the upstream spec split the billing usage line item into a fixed and a usage variant. `BillingUsageLineItem` is now a discriminated union, so its `AppliedCredit`, `Attributes`, `Cost`, `PricingDimensions`, `ProductName`, `Quantity` and `UnitPrice` fields were removed. Read them through `AsFixedBillingLineItem` or `AsUsageBillingLineItem`.

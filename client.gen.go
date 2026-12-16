@@ -5581,6 +5581,36 @@ func (e ListTrainingSessionsParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for ListTrainingSessionsParamsOrderBy.
+const (
+	ListTrainingSessionsParamsOrderByCreatedAt     ListTrainingSessionsParamsOrderBy = "created_at"
+	ListTrainingSessionsParamsOrderByCreatedAtAsc  ListTrainingSessionsParamsOrderBy = "created_at asc"
+	ListTrainingSessionsParamsOrderByCreatedAtDesc ListTrainingSessionsParamsOrderBy = "created_at desc"
+	ListTrainingSessionsParamsOrderByUpdatedAt     ListTrainingSessionsParamsOrderBy = "updated_at"
+	ListTrainingSessionsParamsOrderByUpdatedAtAsc  ListTrainingSessionsParamsOrderBy = "updated_at asc"
+	ListTrainingSessionsParamsOrderByUpdatedAtDesc ListTrainingSessionsParamsOrderBy = "updated_at desc"
+)
+
+// Valid indicates whether the value is a known member of the ListTrainingSessionsParamsOrderBy enum.
+func (e ListTrainingSessionsParamsOrderBy) Valid() bool {
+	switch e {
+	case ListTrainingSessionsParamsOrderByCreatedAt:
+		return true
+	case ListTrainingSessionsParamsOrderByCreatedAtAsc:
+		return true
+	case ListTrainingSessionsParamsOrderByCreatedAtDesc:
+		return true
+	case ListTrainingSessionsParamsOrderByUpdatedAt:
+		return true
+	case ListTrainingSessionsParamsOrderByUpdatedAtAsc:
+		return true
+	case ListTrainingSessionsParamsOrderByUpdatedAtDesc:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ConfigServiceListProjectConfigsParamsChannel.
 const (
 	ConfigServiceListProjectConfigsParamsChannelCONFIGCHANNELSTABLE ConfigServiceListProjectConfigsParamsChannel = "CONFIG_CHANNEL_STABLE"
@@ -10648,6 +10678,36 @@ type FullTrainingType struct {
 // FullTrainingTypeType defines model for FullTrainingType.Type.
 type FullTrainingTypeType string
 
+// GPUClusterCapacity defines model for GPUClusterCapacity.
+type GPUClusterCapacity struct {
+	// CapacityPoolGpuCapacity Most GPUs available in a single capacity pool.
+	CapacityPoolGpuCapacity int `json:"capacity_pool_gpu_capacity"`
+
+	// CapacityPoolIds IDs of the capacity pools a cluster matching the request fits in.
+	CapacityPoolIds []string `json:"capacity_pool_ids"`
+
+	// CapacityPoolSharedStorageCapacity Most shared storage available in a single capacity pool, in GiB.
+	CapacityPoolSharedStorageCapacity int `json:"capacity_pool_shared_storage_capacity"`
+
+	// GpuCapacity Most GPUs available to a single cluster.
+	GpuCapacity int `json:"gpu_capacity"`
+
+	// HasCapacity Whether a cluster matching the request fits on available capacity.
+	HasCapacity bool `json:"has_capacity"`
+
+	// HasCapacityPoolCapacity Whether a cluster matching the request fits in one of your organization's capacity pools.
+	HasCapacityPoolCapacity bool `json:"has_capacity_pool_capacity"`
+
+	// PreemptibleEligible Whether preemptible GPUs are offered for the requested region and GPU type.
+	PreemptibleEligible bool `json:"preemptible_eligible"`
+
+	// PreemptibleGpuCapacity Most preemptible GPUs a single cluster can add on top of its other GPUs.
+	PreemptibleGpuCapacity int `json:"preemptible_gpu_capacity"`
+
+	// SharedStorageCapacity Most shared storage available to a single cluster, in GiB.
+	SharedStorageCapacity int `json:"shared_storage_capacity"`
+}
+
 // GPUClusterControlPlaneNode defines model for GPUClusterControlPlaneNode.
 type GPUClusterControlPlaneNode struct {
 	HostName    string  `json:"host_name"`
@@ -14891,6 +14951,20 @@ type GPUClusterServiceListParams struct {
 	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
 }
 
+// CapacityServiceCheckCapacityParams defines parameters for CapacityServiceCheckCapacity.
+type CapacityServiceCheckCapacityParams struct {
+	ProjectId           string     `form:"project_id" json:"project_id"`
+	Region              *string    `form:"region,omitempty" json:"region,omitempty"`
+	InstanceType        *string    `form:"instance_type,omitempty" json:"instance_type,omitempty"`
+	NumGpus             *int       `form:"num_gpus,omitempty" json:"num_gpus,omitempty"`
+	SharedVolumeSizeGib *int       `form:"shared_volume_size_gib,omitempty" json:"shared_volume_size_gib,omitempty"`
+	CapacityPoolId      *string    `form:"capacity_pool_id,omitempty" json:"capacity_pool_id,omitempty"`
+	ProvisionAt         *time.Time `form:"provision_at,omitempty" json:"provision_at,omitempty"`
+	DecommissionAt      *time.Time `form:"decommission_at,omitempty" json:"decommission_at,omitempty"`
+	DurationDays        *int       `form:"duration_days,omitempty" json:"duration_days,omitempty"`
+	InstanceClusterId   *string    `form:"instance_cluster_id,omitempty" json:"instance_cluster_id,omitempty"`
+}
+
 // SharedVolumeServiceListParams defines parameters for SharedVolumeServiceList.
 type SharedVolumeServiceListParams struct {
 	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
@@ -15371,10 +15445,14 @@ type ListTrainingSessionsParams struct {
 	After            *string                             `form:"after,omitempty" json:"after,omitempty"`
 	ModelResourcesId *string                             `form:"model_resources_id,omitempty" json:"model_resources_id,omitempty"`
 	CreatedBy        *string                             `form:"created_by,omitempty" json:"created_by,omitempty"`
+	OrderBy          *ListTrainingSessionsParamsOrderBy  `form:"order_by,omitempty" json:"order_by,omitempty"`
 }
 
 // ListTrainingSessionsParamsStatus defines parameters for ListTrainingSessions.
 type ListTrainingSessionsParamsStatus string
+
+// ListTrainingSessionsParamsOrderBy defines parameters for ListTrainingSessions.
+type ListTrainingSessionsParamsOrderBy string
 
 // CustomForwardBackwardParams defines parameters for CustomForwardBackward.
 type CustomForwardBackwardParams struct {
@@ -22503,6 +22581,14 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/compute/clusters (the `GPUClusterServiceCreate` operationId).
 	GPUClusterServiceCreate(ctx context.Context, body GPUClusterServiceCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CapacityServiceCheckCapacity Check GPU cluster capacity
+	//
+	// Check whether a GPU cluster of a given size fits on available capacity before you create or resize it.
+	// Omit `region` or `instance_type` to check across all of them.
+	//
+	// Corresponds with GET /v1/compute/clusters/capacity/check (the `CapacityServiceCheckCapacity` operationId).
+	CapacityServiceCheckCapacity(ctx context.Context, params *CapacityServiceCheckCapacityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SharedVolumeServiceList List all shared volumes
 	//
 	// List all shared volumes.
@@ -25021,6 +25107,24 @@ func (c *Client) GPUClusterServiceCreateWithBody(ctx context.Context, contentTyp
 // Corresponds with POST /v1/compute/clusters (the `GPUClusterServiceCreate` operationId).
 func (c *Client) GPUClusterServiceCreate(ctx context.Context, body GPUClusterServiceCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGPUClusterServiceCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CapacityServiceCheckCapacity Check GPU cluster capacity
+//
+// Check whether a GPU cluster of a given size fits on available capacity before you create or resize it.
+// Omit `region` or `instance_type` to check across all of them.
+//
+// Corresponds with GET /v1/compute/clusters/capacity/check (the `CapacityServiceCheckCapacity` operationId).
+func (c *Client) CapacityServiceCheckCapacity(ctx context.Context, params *CapacityServiceCheckCapacityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCapacityServiceCheckCapacityRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -30159,6 +30263,164 @@ func NewGPUClusterServiceCreateRequestWithBody(server string, contentType string
 	return req, nil
 }
 
+// NewCapacityServiceCheckCapacityRequest constructs an http.Request for the CapacityServiceCheckCapacity method
+func NewCapacityServiceCheckCapacityRequest(server string, params *CapacityServiceCheckCapacityParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/compute/clusters/capacity/check")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Region != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "region", *params.Region, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstanceType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instance_type", *params.InstanceType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NumGpus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "num_gpus", *params.NumGpus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SharedVolumeSizeGib != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "shared_volume_size_gib", *params.SharedVolumeSizeGib, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CapacityPoolId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "capacity_pool_id", *params.CapacityPoolId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProvisionAt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provision_at", *params.ProvisionAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DecommissionAt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "decommission_at", *params.DecommissionAt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DurationDays != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "duration_days", *params.DurationDays, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstanceClusterId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instance_cluster_id", *params.InstanceClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSharedVolumeServiceListRequest constructs an http.Request for the SharedVolumeServiceList method
 func NewSharedVolumeServiceListRequest(server string, params *SharedVolumeServiceListParams) (*http.Request, error) {
 	var err error
@@ -34407,6 +34669,18 @@ func NewListTrainingSessionsRequest(server string, params *ListTrainingSessionsP
 		if params.CreatedBy != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by", *params.CreatedBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrderBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order_by", *params.OrderBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -40472,6 +40746,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/compute/clusters (the `GPUClusterServiceCreate` operationId).
 	GPUClusterServiceCreateWithResponse(ctx context.Context, body GPUClusterServiceCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*GPUClusterServiceCreateResponse, error)
 
+	// CapacityServiceCheckCapacityWithResponse Check GPU cluster capacity
+	//
+	// Check whether a GPU cluster of a given size fits on available capacity before you create or resize it.
+	// Omit `region` or `instance_type` to check across all of them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/compute/clusters/capacity/check (the `CapacityServiceCheckCapacity` operationId).
+	CapacityServiceCheckCapacityWithResponse(ctx context.Context, params *CapacityServiceCheckCapacityParams, reqEditors ...RequestEditorFn) (*CapacityServiceCheckCapacityResponse, error)
+
 	// SharedVolumeServiceListWithResponse List all shared volumes
 	//
 	// List all shared volumes.
@@ -43621,6 +43905,47 @@ func (r GPUClusterServiceCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GPUClusterServiceCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CapacityServiceCheckCapacityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GPUClusterCapacity
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CapacityServiceCheckCapacityResponse) GetJSON200() *GPUClusterCapacity {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CapacityServiceCheckCapacityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CapacityServiceCheckCapacityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CapacityServiceCheckCapacityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CapacityServiceCheckCapacityResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -53382,6 +53707,22 @@ func (c *ClientWithResponses) GPUClusterServiceCreateWithResponse(ctx context.Co
 	return ParseGPUClusterServiceCreateResponse(rsp)
 }
 
+// CapacityServiceCheckCapacityWithResponse Check GPU cluster capacity
+//
+// Check whether a GPU cluster of a given size fits on available capacity before you create or resize it.
+// Omit `region` or `instance_type` to check across all of them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/compute/clusters/capacity/check (the `CapacityServiceCheckCapacity` operationId).
+func (c *ClientWithResponses) CapacityServiceCheckCapacityWithResponse(ctx context.Context, params *CapacityServiceCheckCapacityParams, reqEditors ...RequestEditorFn) (*CapacityServiceCheckCapacityResponse, error) {
+	rsp, err := c.CapacityServiceCheckCapacity(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCapacityServiceCheckCapacityResponse(rsp)
+}
+
 // SharedVolumeServiceListWithResponse List all shared volumes
 //
 // List all shared volumes.
@@ -57803,6 +58144,32 @@ func ParseGPUClusterServiceCreateResponse(rsp *http.Response) (*GPUClusterServic
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest GPUClusterInfo
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCapacityServiceCheckCapacityResponse parses an HTTP response from a CapacityServiceCheckCapacityWithResponse call
+func ParseCapacityServiceCheckCapacityResponse(rsp *http.Response) (*CapacityServiceCheckCapacityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CapacityServiceCheckCapacityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GPUClusterCapacity
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
