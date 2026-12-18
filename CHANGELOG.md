@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.1, 2026-12-18
+
+- Added the Score Centering loss: `RLLossTypeLOSSTYPESCORECENTERING` and the `ScoreCenteringParams` field on `RLLossConfig`.
+- Added `RLScoreCenteringLossParams` with `ImportanceWeighting`, `KlCoeff`, `KlEstimator`, `MisHigh`, `MisLow` and `TisClip` fields.
+- Added the `RLScoreCenteringImportanceWeighting` enum (`MIS`, `NONE`, `TIS`, `UNSPECIFIED`) and the `RLScoreCenteringKLEstimator` enum (`K1`, `K3`, `UNSPECIFIED`), each with a `Valid` method.
+- Added the `CaptureStabilityInfo` field to `RLSampleBody` and the `CaptureKey` field to `RLSampledSequence`.
+- Added the `RLStabilityInfoSegment` type and the `StabilityInfoSegments` field on `RLTrainingSample`.
+
 ## v0.11.0, 2026-12-16
 
 - Added the capacity check operation: `Client.CapacityServiceCheckCapacity`, `ClientWithResponses.CapacityServiceCheckCapacityWithResponse`, `NewCapacityServiceCheckCapacityRequest`, `ParseCapacityServiceCheckCapacityResponse`, `CapacityServiceCheckCapacityParams` and `CapacityServiceCheckCapacityResponse`.

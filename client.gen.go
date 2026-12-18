@@ -3424,6 +3424,7 @@ const (
 	RLLossTypeLOSSTYPEGRPO               RLLossType = "LOSS_TYPE_GRPO"
 	RLLossTypeLOSSTYPEIMPORTANCESAMPLING RLLossType = "LOSS_TYPE_IMPORTANCE_SAMPLING"
 	RLLossTypeLOSSTYPEPPO                RLLossType = "LOSS_TYPE_PPO"
+	RLLossTypeLOSSTYPESCORECENTERING     RLLossType = "LOSS_TYPE_SCORE_CENTERING"
 	RLLossTypeLOSSTYPEUNSPECIFIED        RLLossType = "LOSS_TYPE_UNSPECIFIED"
 )
 
@@ -3443,6 +3444,8 @@ func (e RLLossType) Valid() bool {
 	case RLLossTypeLOSSTYPEIMPORTANCESAMPLING:
 		return true
 	case RLLossTypeLOSSTYPEPPO:
+		return true
+	case RLLossTypeLOSSTYPESCORECENTERING:
 		return true
 	case RLLossTypeLOSSTYPEUNSPECIFIED:
 		return true
@@ -3517,6 +3520,51 @@ func (e RLMuonScalingStrategy) Valid() bool {
 	case RLMuonScalingStrategyMUONSCALINGSTRATEGYORIGINAL:
 		return true
 	case RLMuonScalingStrategyMUONSCALINGSTRATEGYUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RLScoreCenteringImportanceWeighting.
+const (
+	RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGMIS         RLScoreCenteringImportanceWeighting = "SCORE_CENTERING_IMPORTANCE_WEIGHTING_MIS"
+	RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGNONE        RLScoreCenteringImportanceWeighting = "SCORE_CENTERING_IMPORTANCE_WEIGHTING_NONE"
+	RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGTIS         RLScoreCenteringImportanceWeighting = "SCORE_CENTERING_IMPORTANCE_WEIGHTING_TIS"
+	RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGUNSPECIFIED RLScoreCenteringImportanceWeighting = "SCORE_CENTERING_IMPORTANCE_WEIGHTING_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the RLScoreCenteringImportanceWeighting enum.
+func (e RLScoreCenteringImportanceWeighting) Valid() bool {
+	switch e {
+	case RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGMIS:
+		return true
+	case RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGNONE:
+		return true
+	case RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGTIS:
+		return true
+	case RLScoreCenteringImportanceWeightingSCORECENTERINGIMPORTANCEWEIGHTINGUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RLScoreCenteringKLEstimator.
+const (
+	RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORK1          RLScoreCenteringKLEstimator = "SCORE_CENTERING_KL_ESTIMATOR_K1"
+	RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORK3          RLScoreCenteringKLEstimator = "SCORE_CENTERING_KL_ESTIMATOR_K3"
+	RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORUNSPECIFIED RLScoreCenteringKLEstimator = "SCORE_CENTERING_KL_ESTIMATOR_UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the RLScoreCenteringKLEstimator enum.
+func (e RLScoreCenteringKLEstimator) Valid() bool {
+	switch e {
+	case RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORK1:
+		return true
+	case RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORK3:
+		return true
+	case RLScoreCenteringKLEstimatorSCORECENTERINGKLESTIMATORUNSPECIFIED:
 		return true
 	default:
 		return false
@@ -12443,6 +12491,9 @@ type RLLossConfig struct {
 	GrpoParams *RLGRPOLossParams `json:"grpo_params,omitempty"`
 	PpoParams  *RLPPOLossParams  `json:"ppo_params,omitempty"`
 
+	// ScoreCenteringParams Parameters for Score Centering loss. Only valid when `type` is `LOSS_TYPE_SCORE_CENTERING`.
+	ScoreCenteringParams *RLScoreCenteringLossParams `json:"score_centering_params,omitempty"`
+
 	// Type Type of loss function to use
 	Type RLLossType `json:"type"`
 }
@@ -12733,6 +12784,9 @@ type RLSampleBatchResult struct {
 
 // RLSampleBody defines model for RL.SampleBody.
 type RLSampleBody struct {
+	// CaptureStabilityInfo When true, capture stability information while sampling: what LOSS_TYPE_SCORE_CENTERING needs to know about the sampler's next-token distribution at every generated token. Each sequence's capture is named in `SampledSequence.capture_key`. Only available on models that support it, on a resource with a trainer, and currently only for untruncated sampling at temperature 1: leave `temperature` and `top_p` unset or 1, and `top_k` unset or -1. Capture costs memory proportional to sequence length, so leave it off unless you train with LOSS_TYPE_SCORE_CENTERING.
+	CaptureStabilityInfo *bool `json:"capture_stability_info,omitempty"`
+
 	// ModelInputs Model inputs to sample from
 	ModelInputs []RLModelInput `json:"model_inputs"`
 
@@ -12784,6 +12838,9 @@ type RLSampleResult struct {
 
 // RLSampledSequence A single generated completion sequence with tokens and logprobs
 type RLSampledSequence struct {
+	// CaptureKey Names everything captured while generating this sequence: its MoE routing (with `return_routed_experts`), stability information (with `capture_stability_info`), or both. Present whenever anything was captured, and equal to `routed_experts_key` whenever routing was. Treat it as opaque and relay it unchanged: when the sequence's `routed_experts_key` is present, in `TrainingSample.routed_experts_key` to replay this sequence's expert selection during training; when stability information was captured, in a `TrainingSample.stability_info_segments` entry to train with LOSS_TYPE_SCORE_CENTERING against the distribution this sequence was sampled from.
+	CaptureKey *string `json:"capture_key,omitempty"`
+
 	// Logprobs Log probabilities for each generated token
 	Logprobs *[]float32 `json:"logprobs,omitempty"`
 
@@ -12843,6 +12900,33 @@ type RLSamplingParams_Seed struct {
 	union json.RawMessage
 }
 
+// RLScoreCenteringImportanceWeighting Detached weight on each trained token's score under the Score Centering loss.
+type RLScoreCenteringImportanceWeighting string
+
+// RLScoreCenteringKLEstimator Per-token estimator of the KL divergence the Score Centering loss penalizes.
+type RLScoreCenteringKLEstimator string
+
+// RLScoreCenteringLossParams Configures Score Centering to reduce drift when the sampling and training policies differ. Set `capture_stability_info` when sampling, then pass each sequence's `capture_key` in a `stability_info_segments` entry when training. All parameters are optional.
+type RLScoreCenteringLossParams struct {
+	// ImportanceWeighting Detached weight on each trained token's score, from the importance ratio r between the trained policy's and the sampler's probability of the sampled token. SCORE_CENTERING_IMPORTANCE_WEIGHTING_NONE applies no weight. SCORE_CENTERING_IMPORTANCE_WEIGHTING_TIS truncates the ratio at tis_clip, min(r, tis_clip). SCORE_CENTERING_IMPORTANCE_WEIGHTING_MIS keeps the ratio inside [mis_low, mis_high] and gives a token outside that band weight 0. Defaults to SCORE_CENTERING_IMPORTANCE_WEIGHTING_NONE.
+	ImportanceWeighting *RLScoreCenteringImportanceWeighting `json:"importance_weighting,omitempty"`
+
+	// KlCoeff Coefficient on a per-token penalty on the KL divergence from the sampler to the trained policy at the sampled token, estimated with kl_estimator and added at every trained token whatever its advantage. 0 disables the penalty. Must be >= 0. Defaults to 0.
+	KlCoeff *float32 `json:"kl_coeff,omitempty"`
+
+	// KlEstimator Per-token estimator of the KL divergence kl_coeff penalizes, with r the importance ratio at the sampled token: SCORE_CENTERING_KL_ESTIMATOR_K3 is r - log r - 1, SCORE_CENTERING_KL_ESTIMATOR_K1 is -log r. Defaults to SCORE_CENTERING_KL_ESTIMATOR_K3.
+	KlEstimator *RLScoreCenteringKLEstimator `json:"kl_estimator,omitempty"`
+
+	// MisHigh Highest importance ratio SCORE_CENTERING_IMPORTANCE_WEIGHTING_MIS keeps, and only valid with it. Must be above mis_low. Defaults to 5.0.
+	MisHigh *float32 `json:"mis_high,omitempty"`
+
+	// MisLow Lowest importance ratio SCORE_CENTERING_IMPORTANCE_WEIGHTING_MIS keeps, and only valid with it. Must be >= 0 and below mis_high. Defaults to 0.5.
+	MisLow *float32 `json:"mis_low,omitempty"`
+
+	// TisClip Upper bound on the importance ratio under SCORE_CENTERING_IMPORTANCE_WEIGHTING_TIS, and only valid with it. Must be greater than 0. Defaults to 2.0.
+	TisClip *float32 `json:"tis_clip,omitempty"`
+}
+
 // RLSessionPolicyState Policy and weight versions for this training session. Compare these with `policy_segments[].version` on sample results from the same session. Versions may reset after session recovery or resume.
 type RLSessionPolicyState struct {
 	// AppliedWeightsVersion Policy version successfully applied to the generator for this session.
@@ -12889,6 +12973,18 @@ type RLSessionPolicyStateTrainerStep1 = int
 // RLSessionPolicyState_TrainerStep Policy version produced by the last completed optimizer step. Distinct from `TrainingSession.step`, which is the durable optimizer-step counter.
 type RLSessionPolicyState_TrainerStep struct {
 	union json.RawMessage
+}
+
+// RLStabilityInfoSegment Places the stability information captured while sampling one sequence on a run of a training sample's target tokens.
+type RLStabilityInfoSegment struct {
+	// Key The `capture_key` returned with the sampled sequence, relayed unchanged.
+	Key string `json:"key"`
+
+	// Length Number of the sequence's generated tokens to place, starting from its first. Defaults to all of them; set it lower when this sample keeps only the start of the sequence.
+	Length *int `json:"length,omitempty"`
+
+	// Offset Index in this sample's `target_tokens` of the sequence's first generated token.
+	Offset int `json:"offset"`
 }
 
 // RLStartTrainingSessionRequest defines model for RL.StartTrainingSessionRequest.
@@ -13053,6 +13149,9 @@ type RLTrainingSample struct {
 
 	// RoutedExpertsKey Opaque key returned with a sampled sequence. Pass it unchanged with the corresponding training sample to reuse the same expert selections. The selections must cover the entire training sample or all but its final token. Training fails if the key is no longer available.
 	RoutedExpertsKey *string `json:"routed_experts_key,omitempty"`
+
+	// StabilityInfoSegments The stability information captured while sampling the sequences this training sample contains, for LOSS_TYPE_SCORE_CENTERING: one segment per sampled sequence, placing that sequence's `capture_key` on the target tokens it produced. Each segment names a capture by its key rather than carrying the captured information. Segments must not overlap, and together must cover every target token the loss trains on: every token with a non-zero weight or mask, or every token when the sample has neither. At every such token, the target must be the token that was sampled there, and `logprobs` must hold the log-probability sampling returned for it, to within 1e-4. A capture is held on a best-effort basis, so a training operation naming one that is no longer held fails. At most 1024 segments. Required, with at least one segment in every sample, under LOSS_TYPE_SCORE_CENTERING; omit it for every other loss and for custom forward-backward.
+	StabilityInfoSegments *[]RLStabilityInfoSegment `json:"stability_info_segments,omitempty"`
 }
 
 // RLTrainingSession A training session and its current state
