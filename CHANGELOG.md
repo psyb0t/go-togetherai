@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.2, 2026-12-22
+
+- Updated the generated doc comments for `GetBillingUsage` and `GetBillingUsageWithResponse` on `ClientInterface`, `Client`, `ClientWithResponsesInterface` and `ClientWithResponses`. The summary is now "Get project billing usage", and the description points to `GET /v1/org/billing/usage` for organization-wide usage.
+
 ## v0.11.1, 2026-12-18
 
 - Added the Score Centering loss: `RLLossTypeLOSSTYPESCORECENTERING` and the `ScoreCenteringParams` field on `RLLossConfig`.

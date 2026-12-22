@@ -22606,9 +22606,9 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/batches/{id}/cancel (the `PostV1BatchesIdCancel` operationId).
 	PostV1BatchesIdCancel(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetBillingUsage Get billing usage
+	// GetBillingUsage Get project billing usage
 	//
-	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
+	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC). For organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 	//
 	// Corresponds with GET /v1/billing/usage (the `GetBillingUsage` operationId).
 	GetBillingUsage(ctx context.Context, params *GetBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -25062,9 +25062,9 @@ func (c *Client) PostV1BatchesIdCancel(ctx context.Context, id string, reqEditor
 	return c.Client.Do(req)
 }
 
-// GetBillingUsage Get billing usage
+// GetBillingUsage Get project billing usage
 //
-// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
+// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC). For organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 //
 // Corresponds with GET /v1/billing/usage (the `GetBillingUsage` operationId).
 func (c *Client) GetBillingUsage(ctx context.Context, params *GetBillingUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -40767,9 +40767,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/batches/{id}/cancel (the `PostV1BatchesIdCancel` operationId).
 	PostV1BatchesIdCancelWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*PostV1BatchesIdCancelResponse, error)
 
-	// GetBillingUsageWithResponse Get billing usage
+	// GetBillingUsageWithResponse Get project billing usage
 	//
-	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
+	// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC). For organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53680,9 +53680,9 @@ func (c *ClientWithResponses) PostV1BatchesIdCancelWithResponse(ctx context.Cont
 	return ParsePostV1BatchesIdCancelResponse(rsp)
 }
 
-// GetBillingUsageWithResponse Get billing usage
+// GetBillingUsageWithResponse Get project billing usage
 //
-// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC).
+// Returns billing usage for the project associated with the authentication token. Finalized usage is grouped into line items through the end of yesterday at daily granularity or the last completed hour at hourly granularity (UTC). For organization-wide usage across all projects, use `GET /v1/org/billing/usage`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
