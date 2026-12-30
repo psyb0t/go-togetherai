@@ -2314,6 +2314,24 @@ func (e FilePurpose) Valid() bool {
 	}
 }
 
+// Defines values for FileResponseDeletionReason.
+const (
+	FileResponseDeletionReasonRetention FileResponseDeletionReason = "retention"
+	FileResponseDeletionReasonUser      FileResponseDeletionReason = "user"
+)
+
+// Valid indicates whether the value is a known member of the FileResponseDeletionReason enum.
+func (e FileResponseDeletionReason) Valid() bool {
+	switch e {
+	case FileResponseDeletionReasonRetention:
+		return true
+	case FileResponseDeletionReasonUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FileType.
 const (
 	FileTypeCsv     FileType = "csv"
@@ -10100,11 +10118,20 @@ type FileResponse struct {
 	// CreatedAt The timestamp when the file was created.
 	CreatedAt int `json:"created_at"`
 
+	// DeletedAt Unix timestamp in seconds of when the file was deleted. Absent on files that have not been deleted.
+	DeletedAt *int `json:"deleted_at,omitempty"`
+
+	// DeletionReason Why the file was deleted. `user` means it was deleted by a user request, and `retention` means it was not used within the file retention period. Absent on files that have not been deleted.
+	DeletionReason *FileResponseDeletionReason `json:"deletion_reason,omitempty"`
+
 	// Filename The name of the file as it was uploaded.
 	Filename string `json:"filename"`
 
 	// Id ID of the file.
 	Id string `json:"id"`
+
+	// LastUsedAt Unix timestamp in seconds of when the file was last uploaded or used by a request.
+	LastUsedAt *int `json:"last_used_at,omitempty"`
 
 	// Object The object type, which is always `file`.
 	Object interface{} `json:"object"`
@@ -10121,6 +10148,9 @@ type FileResponse struct {
 	// or have not yet been validated.
 	ValidationReport *FileValidationReport `json:"validation_report,omitempty"`
 }
+
+// FileResponseDeletionReason Why the file was deleted. `user` means it was deleted by a user request, and `retention` means it was not used within the file retention period. Absent on files that have not been deleted.
+type FileResponseDeletionReason string
 
 // FileType The type of the file
 type FileType string
@@ -12784,7 +12814,7 @@ type RLSampleBatchResult struct {
 
 // RLSampleBody defines model for RL.SampleBody.
 type RLSampleBody struct {
-	// CaptureStabilityInfo When true, capture stability information while sampling: what LOSS_TYPE_SCORE_CENTERING needs to know about the sampler's next-token distribution at every generated token. Each sequence's capture is named in `SampledSequence.capture_key`. Only available on models that support it, on a resource with a trainer, and currently only for untruncated sampling at temperature 1: leave `temperature` and `top_p` unset or 1, and `top_k` unset or -1. Capture costs memory proportional to sequence length, so leave it off unless you train with LOSS_TYPE_SCORE_CENTERING.
+	// CaptureStabilityInfo Capture stability information for Score Centering on a supported model with a trainer. The returned `logprobs` and the capture use the sampling temperature. Pass each sequence's `capture_key` and `logprobs` unchanged to Score Centering. Use the same temperature for all sequences in a training request. Leave `temperature` unset or set it above 1e-6, keep `top_p` unset or 1, and keep `top_k` unset or -1. Capture uses memory proportional to sequence length.
 	CaptureStabilityInfo *bool `json:"capture_stability_info,omitempty"`
 
 	// ModelInputs Model inputs to sample from
@@ -12841,7 +12871,7 @@ type RLSampledSequence struct {
 	// CaptureKey Names everything captured while generating this sequence: its MoE routing (with `return_routed_experts`), stability information (with `capture_stability_info`), or both. Present whenever anything was captured, and equal to `routed_experts_key` whenever routing was. Treat it as opaque and relay it unchanged: when the sequence's `routed_experts_key` is present, in `TrainingSample.routed_experts_key` to replay this sequence's expert selection during training; when stability information was captured, in a `TrainingSample.stability_info_segments` entry to train with LOSS_TYPE_SCORE_CENTERING against the distribution this sequence was sampled from.
 	CaptureKey *string `json:"capture_key,omitempty"`
 
-	// Logprobs Log probabilities for each generated token
+	// Logprobs Log probabilities for each generated token. With `capture_stability_info` enabled, these use the sampling temperature. Otherwise they use temperature 1.
 	Logprobs *[]float32 `json:"logprobs,omitempty"`
 
 	// PromptCacheHitTokens Number of model input tokens served from the prefix cache while generating this sequence.
@@ -13006,6 +13036,9 @@ type RLStartTrainingSessionRequest struct {
 
 	// ResumeFromCheckpointId Checkpoint ID to resume from. LoRA training checkpoints may resume on another model resource with compatible base-model weights. Full-weight training checkpoints require the original base model. Required for generator-only resources, which accept inference checkpoints only.
 	ResumeFromCheckpointId *string `json:"resume_from_checkpoint_id,omitempty"`
+
+	// ResumeFromCheckpointRef LoRA adapter in this project's model registry to start the session from, such as the adapter of a LoRA fine-tuning job: `together://<adapter_object_id>` or `together://<adapter_object_id>@<adapter_object_revision_id>`. The session takes the adapter's rank and alpha, and starts at step 0 with a fresh optimizer. The adapter must be trained on the resource's base model, which must accept adapters, and the resource must be a LoRA resource with a trainer. Mutually exclusive with `resume_from_checkpoint_id`.
+	ResumeFromCheckpointRef *string `json:"resume_from_checkpoint_ref,omitempty"`
 }
 
 // RLStopReason Reason generation stopped.
@@ -13150,7 +13183,7 @@ type RLTrainingSample struct {
 	// RoutedExpertsKey Opaque key returned with a sampled sequence. Pass it unchanged with the corresponding training sample to reuse the same expert selections. The selections must cover the entire training sample or all but its final token. Training fails if the key is no longer available.
 	RoutedExpertsKey *string `json:"routed_experts_key,omitempty"`
 
-	// StabilityInfoSegments The stability information captured while sampling the sequences this training sample contains, for LOSS_TYPE_SCORE_CENTERING: one segment per sampled sequence, placing that sequence's `capture_key` on the target tokens it produced. Each segment names a capture by its key rather than carrying the captured information. Segments must not overlap, and together must cover every target token the loss trains on: every token with a non-zero weight or mask, or every token when the sample has neither. At every such token, the target must be the token that was sampled there, and `logprobs` must hold the log-probability sampling returned for it, to within 1e-4. A capture is held on a best-effort basis, so a training operation naming one that is no longer held fails. At most 1024 segments. Required, with at least one segment in every sample, under LOSS_TYPE_SCORE_CENTERING; omit it for every other loss and for custom forward-backward.
+	// StabilityInfoSegments The stability information captured while sampling the sequences this training sample contains, for LOSS_TYPE_SCORE_CENTERING: one segment per sampled sequence, placing that sequence's `capture_key` on the target tokens it produced. Each segment names a capture by its key rather than carrying the captured information. Segments must not overlap, and together must cover every target token the loss trains on: every token with a non-zero weight or mask, or every token when the sample has neither. At every such token, the target must be the token that was sampled there, and `logprobs` must hold the log-probability sampling returned for it, to within 1e-4. All captures in one training request must use the same sampling temperature. A capture is held on a best-effort basis, so a training operation naming one that is no longer held fails. At most 1024 segments. Required, with at least one segment in every sample, under LOSS_TYPE_SCORE_CENTERING; omit it for every other loss and for custom forward-backward.
 	StabilityInfoSegments *[]RLStabilityInfoSegment `json:"stability_info_segments,omitempty"`
 }
 
@@ -13191,6 +13224,9 @@ type RLTrainingSession struct {
 
 	// ResumeFromCheckpointId Checkpoint ID this session was resumed from
 	ResumeFromCheckpointId *string `json:"resume_from_checkpoint_id,omitempty"`
+
+	// ResumeFromCheckpointRef Model-registry adapter the session started from, pinned to the revision resolved when the session started. Absent when the session did not start from an adapter.
+	ResumeFromCheckpointRef *string `json:"resume_from_checkpoint_ref,omitempty"`
 
 	// Status Status of the training session
 	Status RLTrainingSessionStatus `json:"status"`
@@ -15145,6 +15181,11 @@ type GetV1EvaluationIdStatus200JSONResponseBody_Results struct {
 
 // GetV1EvaluationIdStatus200JSONResponseBodyStatus defines parameters for GetV1EvaluationIdStatus.
 type GetV1EvaluationIdStatus200JSONResponseBodyStatus string
+
+// GetV1FilesParams defines parameters for GetV1Files.
+type GetV1FilesParams struct {
+	IncludeDeleted *bool `form:"include_deleted,omitempty" json:"include_deleted,omitempty"`
+}
 
 // PostV1FilesUploadMultipartBody defines parameters for PostV1FilesUpload.
 type PostV1FilesUploadMultipartBody struct {
@@ -23193,7 +23234,7 @@ type ClientInterface interface {
 	// List the metadata for all uploaded data files.
 	//
 	// Corresponds with GET /v1/files (the `GetV1Files` operationId).
-	GetV1Files(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetV1Files(ctx context.Context, params *GetV1FilesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostV1FilesUploadWithBody Upload a file
 	//
@@ -26383,8 +26424,8 @@ func (c *Client) GetV1EvaluationIdStatus(ctx context.Context, id string, reqEdit
 // List the metadata for all uploaded data files.
 //
 // Corresponds with GET /v1/files (the `GetV1Files` operationId).
-func (c *Client) GetV1Files(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetV1FilesRequest(c.Server)
+func (c *Client) GetV1Files(ctx context.Context, params *GetV1FilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetV1FilesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -32775,7 +32816,7 @@ func NewGetV1EvaluationIdStatusRequest(server string, id string) (*http.Request,
 }
 
 // NewGetV1FilesRequest constructs an http.Request for the GetV1Files method
-func NewGetV1FilesRequest(server string) (*http.Request, error) {
+func NewGetV1FilesRequest(server string, params *GetV1FilesParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -32791,6 +32832,33 @@ func NewGetV1FilesRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeDeleted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_deleted", *params.IncludeDeleted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -41436,7 +41504,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/files (the `GetV1Files` operationId).
-	GetV1FilesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetV1FilesResponse, error)
+	GetV1FilesWithResponse(ctx context.Context, params *GetV1FilesParams, reqEditors ...RequestEditorFn) (*GetV1FilesResponse, error)
 
 	// PostV1FilesUploadWithBodyWithResponse Upload a file
 	//
@@ -46651,8 +46719,15 @@ func (r GetV1FilesIdResponse) ContentType() string {
 type GetV1FilesIdContentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ErrorData
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *ErrorData
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r GetV1FilesIdContentResponse) GetJSON410() *ErrorData {
+	return r.JSON410
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -54792,8 +54867,8 @@ func (c *ClientWithResponses) GetV1EvaluationIdStatusWithResponse(ctx context.Co
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/files (the `GetV1Files` operationId).
-func (c *ClientWithResponses) GetV1FilesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetV1FilesResponse, error) {
-	rsp, err := c.GetV1Files(ctx, reqEditors...)
+func (c *ClientWithResponses) GetV1FilesWithResponse(ctx context.Context, params *GetV1FilesParams, reqEditors ...RequestEditorFn) (*GetV1FilesResponse, error) {
+	rsp, err := c.GetV1Files(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -60105,6 +60180,13 @@ func ParseGetV1FilesIdContentResponse(rsp *http.Response) (*GetV1FilesIdContentR
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 410:
+		var dest ErrorData
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON410 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorData
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

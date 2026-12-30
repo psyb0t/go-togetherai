@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.0, 2026-12-30
+
+- Breaking: the upstream spec added the `include_deleted` query parameter to the list files operation. `Client.GetV1Files`, `ClientWithResponses.GetV1FilesWithResponse` and `NewGetV1FilesRequest` now take a `*GetV1FilesParams` argument, so callers must pass it (use `nil` for none). `ClientInterface` and `ClientWithResponsesInterface` changed the same way.
+- Added `GetV1FilesParams` with the `IncludeDeleted` field.
+- Added `DeletedAt`, `DeletionReason` and `LastUsedAt` to `FileResponse`, with the `FileResponseDeletionReason` type and its `FileResponseDeletionReasonRetention` and `FileResponseDeletionReasonUser` values.
+- Added `JSON410` and `GetJSON410` to `GetV1FilesIdContentResponse`.
+- Added `ResumeFromCheckpointRef` to `RLStartTrainingSessionRequest` and `RLTrainingSession`. It starts a session from a LoRA adapter in the model registry and excludes `ResumeFromCheckpointId`.
+- Updated the doc comments for `RLSampleBody.CaptureStabilityInfo` and `RLSampledSequence.Logprobs`. With stability capture enabled, log probabilities use the sampling temperature.
+
 ## v0.11.2, 2026-12-22
 
 - Updated the generated doc comments for `GetBillingUsage` and `GetBillingUsageWithResponse` on `ClientInterface`, `Client`, `ClientWithResponsesInterface` and `ClientWithResponses`. The summary is now "Get project billing usage", and the description points to `GET /v1/org/billing/usage` for organization-wide usage.
